@@ -1,0 +1,47 @@
+[package]
+name = "pq-embed-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+pq_embed_core = { path = "../crates/core" }
+
+[[bin]]
+name = "esp_image"
+path = "fuzz_targets/esp_image.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "mcuboot_image"
+path = "fuzz_targets/mcuboot_image.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "wolfboot_image"
+path = "fuzz_targets/wolfboot_image.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "config_text"
+path = "fuzz_targets/config_text.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "harness_lines"
+path = "fuzz_targets/harness_lines.rs"
+test = false
+doc = false
+bench = false
