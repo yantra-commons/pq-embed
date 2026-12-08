@@ -1,0 +1,59 @@
+---
+source: crates/core/tests/detect_mcuboot.rs
+expression: v
+---
+{
+  "chain": [
+    {
+      "key_location": "SoC-specific (outside mcuboot)",
+      "mutable": "unknown",
+      "note": "mcuboot does not define how the SoC verifies mcuboot itself; check the chip's ROM secure boot.",
+      "scheme": "unknown",
+      "stage": "bootloader",
+      "verified_by": "unknown"
+    },
+    {
+      "key_location": "hash in hardware, key in image",
+      "mutable": "unknown",
+      "note": "mcuboot supports one signature type per build and has no merged PQ signature support in refs (docs/research/mcuboot.md section 3).",
+      "scheme": "ecdsa-p256",
+      "stage": "app",
+      "verified_by": "bootloader"
+    }
+  ],
+  "chip": null,
+  "confidence": "high",
+  "evidence": [
+    {
+      "byte_offset": 0,
+      "excerpt": "mcuboot header: hdr_size 32, img_size 2048, version 1.2.3+0",
+      "line": null,
+      "path": "<repo>/tests/fixtures/mcuboot/signed_ecdsa-p256_fullkey.bin"
+    },
+    {
+      "byte_offset": 2215,
+      "excerpt": "signature TLV type 0x22 (72 bytes) => ecdsa-p256 (https://github.com/mcu-tools/mcuboot/blob/68bde4361558a8fb24b99b976efc80ae62499768/boot/bootutil/include/bootutil/image.h)",
+      "line": null,
+      "path": "<repo>/tests/fixtures/mcuboot/signed_ecdsa-p256_fullkey.bin"
+    },
+    {
+      "byte_offset": 2120,
+      "excerpt": "PUBKEY TLV (full public key, 91 bytes)",
+      "line": null,
+      "path": "<repo>/tests/fixtures/mcuboot/signed_ecdsa-p256_fullkey.bin"
+    }
+  ],
+  "field_changeable": "unknown",
+  "field_changeable_reason": "The key hash is provisioned in device hardware; whether it can be rewritten depends on the SoC's OTP/eFuse policy, which pq-embed cannot see.",
+  "hash": "sha256",
+  "key_digest_location": {
+    "detail": "MCUBOOT_HW_KEY: the image carries the full public key and its hash is checked against a hash provisioned in hardware (https://github.com/mcu-tools/mcuboot/blob/68bde4361558a8fb24b99b976efc80ae62499768/boot/zephyr/Kconfig#L561-L567).",
+    "kind": "otp"
+  },
+  "key_size_bits": 256,
+  "platform": "mcuboot",
+  "pq_signatures": [],
+  "schema_version": "1",
+  "scheme": "ecdsa-p256",
+  "warnings": []
+}
