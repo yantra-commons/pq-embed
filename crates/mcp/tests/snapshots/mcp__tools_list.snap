@@ -1,0 +1,1013 @@
+---
+source: crates/mcp/tests/mcp.rs
+expression: "serde_json::to_value(&list).unwrap()"
+---
+[
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Detect boot signing scheme"
+    },
+    "description": "Identify how a firmware project or signed image is verified at boot today: signature scheme, key size, where the key or its digest is anchored (eFuse, OTP, bootloader), whether that anchor can change in the field, and the chain of trust (ROM -> bootloader -> app). Supports ESP-IDF (sdkconfig, signed app .bin incl. esp-pqc ML-DSA blocks), mcuboot (imgtool images, Zephyr prj.conf) and wolfBoot (*_signed.bin, .config). Call this first. Every finding carries evidence (file + line or byte offset). platform=unknown with confidence=low is a normal answer when nothing is recognised. Paths are relative to the server root. Read only; performs no cryptography and does not check signature validity.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "project_dir"
+          ]
+        },
+        {
+          "required": [
+            "image_path"
+          ]
+        }
+      ],
+      "properties": {
+        "image_path": {
+          "description": "Signed firmware image file (ESP app .bin, mcuboot signed .bin, wolfBoot *_signed.bin).",
+          "type": "string"
+        },
+        "platform": {
+          "default": "auto",
+          "description": "Force a parser instead of auto-detecting.",
+          "enum": [
+            "auto",
+            "esp-idf",
+            "mcuboot",
+            "wolfboot"
+          ],
+          "type": "string"
+        },
+        "project_dir": {
+          "description": "Firmware project directory (ESP-IDF, mcuboot/Zephyr or wolfBoot). Configuration files such as sdkconfig, .config, prj.conf are read.",
+          "type": "string"
+        }
+      },
+      "title": "detect_boot_scheme input",
+      "type": "object"
+    },
+    "name": "detect_boot_scheme",
+    "outputSchema": {
+      "$defs": {
+        "chain_link": {
+          "additionalProperties": false,
+          "properties": {
+            "key_location": {
+              "type": "string"
+            },
+            "mutable": {
+              "$ref": "#/$defs/mutability"
+            },
+            "note": {
+              "type": "string"
+            },
+            "scheme": {
+              "$ref": "#/$defs/scheme"
+            },
+            "stage": {
+              "enum": [
+                "bootloader",
+                "app"
+              ],
+              "type": "string"
+            },
+            "verified_by": {
+              "enum": [
+                "rom",
+                "bootloader",
+                "unknown"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "stage",
+            "verified_by",
+            "scheme",
+            "key_location",
+            "mutable",
+            "note"
+          ],
+          "type": "object"
+        },
+        "evidence": {
+          "additionalProperties": false,
+          "properties": {
+            "byte_offset": {
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "excerpt": {
+              "type": "string"
+            },
+            "line": {
+              "minimum": 1,
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path",
+            "line",
+            "byte_offset",
+            "excerpt"
+          ],
+          "type": "object"
+        },
+        "mutability": {
+          "enum": [
+            "yes",
+            "no",
+            "limited",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "scheme": {
+          "enum": [
+            "rsa-2048",
+            "rsa-3072",
+            "rsa-4096",
+            "ecdsa-p192",
+            "ecdsa-p256",
+            "ecdsa-p384",
+            "ecdsa-p521",
+            "ed25519",
+            "ed448",
+            "ml-dsa-44",
+            "ml-dsa-65",
+            "ml-dsa-87",
+            "lms",
+            "xmss",
+            "none",
+            "unknown"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "chain": {
+          "items": {
+            "$ref": "#/$defs/chain_link"
+          },
+          "type": "array"
+        },
+        "chip": {
+          "description": "Chip name if known, e.g. esp32s3.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "type": "array"
+        },
+        "field_changeable": {
+          "$ref": "#/$defs/mutability"
+        },
+        "field_changeable_reason": {
+          "type": "string"
+        },
+        "hash": {
+          "description": "Image digest algorithm, e.g. sha256.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key_digest_location": {
+          "additionalProperties": false,
+          "properties": {
+            "detail": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "efuse",
+                "bootloader_image",
+                "otp",
+                "image_tlv",
+                "unknown"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "detail"
+          ],
+          "type": "object"
+        },
+        "key_size_bits": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "platform": {
+          "enum": [
+            "esp-idf",
+            "mcuboot",
+            "wolfboot",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "pq_signatures": {
+          "description": "Post-quantum signatures already present (esp-pqc block, wolfBoot primary or secondary PQ signature).",
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "evidence": {
+                "$ref": "#/$defs/evidence"
+              },
+              "scheme": {
+                "$ref": "#/$defs/scheme"
+              }
+            },
+            "required": [
+              "scheme",
+              "evidence"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1"
+        },
+        "scheme": {
+          "$ref": "#/$defs/scheme",
+          "description": "Primary (classical or PQ) signature scheme protecting the application image."
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "platform",
+        "chip",
+        "scheme",
+        "key_size_bits",
+        "hash",
+        "pq_signatures",
+        "key_digest_location",
+        "field_changeable",
+        "field_changeable_reason",
+        "chain",
+        "evidence",
+        "confidence",
+        "warnings"
+      ],
+      "title": "detect_boot_scheme output",
+      "type": "object"
+    },
+    "title": "Detect boot signing scheme"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "Check PQ verify fit on a target"
+    },
+    "description": "Estimate whether post-quantum signature verification (LMS h10 w8, ML-DSA-44/65/87, hybrid ECDSA-P256 + ML-DSA-65, SLH-DSA-128s as a reference) fits a target chip profile (see list_profiles). Every number has value, source, platform and kind = measured | published | scaled_estimate | unknown; estimates include their formula. Expect many 'unknown' results: the tool never scales cycle counts across CPU families and never guesses. 'pass' only means the cited numbers fit the stated budgets (RAM defaults to physical SRAM, an upper bound; time defaults to a 1000 ms policy budget); pass budgets for a meaningful check. Read only.",
+    "inputSchema": {
+      "$defs": {
+        "candidate": {
+          "enum": [
+            "lms-sha256-h10-w8",
+            "ml-dsa-44",
+            "ml-dsa-65",
+            "ml-dsa-87",
+            "hybrid-ecdsa-p256-ml-dsa-65",
+            "slh-dsa-sha2-128s"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "budgets": {
+          "additionalProperties": false,
+          "properties": {
+            "code_bytes": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "ram_bytes": {
+              "description": "Gates verify_ram_bytes (stack + key + signature buffers). Defaults to physical SRAM, an upper bound only.",
+              "minimum": 1,
+              "type": "integer"
+            },
+            "verify_time_ms": {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "candidate_schemes": {
+          "description": "Defaults to all six candidates.",
+          "items": {
+            "$ref": "#/$defs/candidate"
+          },
+          "type": "array"
+        },
+        "target_profile": {
+          "description": "Profile id from list_profiles, e.g. esp32-c6.",
+          "type": "string"
+        },
+        "verify_clock_hz": {
+          "description": "CPU clock during verification. Defaults to the profile's default_verify_clock_hz.",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "target_profile"
+      ],
+      "title": "fit_check input",
+      "type": "object"
+    },
+    "name": "fit_check",
+    "outputSchema": {
+      "$defs": {
+        "metric": {
+          "enum": [
+            "verify_code_bytes",
+            "verify_stack_bytes",
+            "verify_ram_bytes",
+            "signature_bytes",
+            "public_key_bytes",
+            "verify_cycles",
+            "verify_time_ms"
+          ],
+          "type": "string"
+        },
+        "number": {
+          "additionalProperties": false,
+          "properties": {
+            "formula": {
+              "description": "Required when kind is scaled_estimate.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "kind": {
+              "enum": [
+                "measured",
+                "published",
+                "scaled_estimate",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "platform": {
+              "description": "Platform the underlying number was measured on.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source": {
+              "description": "URL or file:line of the underlying data. Null only when kind is unknown.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "unit": {
+              "type": "string"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "unit",
+            "kind",
+            "source",
+            "platform",
+            "formula",
+            "note"
+          ],
+          "type": "object"
+        },
+        "origin": {
+          "enum": [
+            "profile",
+            "policy_default",
+            "caller"
+          ],
+          "type": "string"
+        },
+        "scheme_result": {
+          "additionalProperties": false,
+          "properties": {
+            "alternatives": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "implementation": {
+                    "type": "string"
+                  },
+                  "result": {
+                    "$ref": "#/$defs/status"
+                  }
+                },
+                "required": [
+                  "implementation",
+                  "result"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "checks": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "budget": {
+                    "type": "number"
+                  },
+                  "metric": {
+                    "$ref": "#/$defs/metric"
+                  },
+                  "status": {
+                    "$ref": "#/$defs/status"
+                  }
+                },
+                "required": [
+                  "metric",
+                  "budget",
+                  "status"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "implementation": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "metrics": {
+              "additionalProperties": false,
+              "properties": {
+                "public_key_bytes": {
+                  "$ref": "#/$defs/number"
+                },
+                "signature_bytes": {
+                  "$ref": "#/$defs/number"
+                },
+                "verify_code_bytes": {
+                  "$ref": "#/$defs/number"
+                },
+                "verify_cycles": {
+                  "$ref": "#/$defs/number"
+                },
+                "verify_ram_bytes": {
+                  "$ref": "#/$defs/number"
+                },
+                "verify_stack_bytes": {
+                  "$ref": "#/$defs/number"
+                },
+                "verify_time_ms": {
+                  "$ref": "#/$defs/number"
+                }
+              },
+              "required": [
+                "verify_code_bytes",
+                "verify_stack_bytes",
+                "verify_ram_bytes",
+                "signature_bytes",
+                "public_key_bytes",
+                "verify_cycles",
+                "verify_time_ms"
+              ],
+              "type": "object"
+            },
+            "reasons": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "reference_point": {
+              "description": "True for SLH-DSA-128s, included for comparison only.",
+              "type": "boolean"
+            },
+            "result": {
+              "$ref": "#/$defs/status"
+            },
+            "scheme": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "scheme",
+            "implementation",
+            "result",
+            "reference_point",
+            "metrics",
+            "checks",
+            "reasons",
+            "alternatives"
+          ],
+          "type": "object"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown"
+          ],
+          "type": "string"
+        }
+      },
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "budgets": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "metric": {
+                "$ref": "#/$defs/metric"
+              },
+              "note": {
+                "type": "string"
+              },
+              "origin": {
+                "$ref": "#/$defs/origin"
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "metric",
+              "value",
+              "origin",
+              "note"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "profile": {
+          "additionalProperties": false,
+          "properties": {
+            "core_family": {
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "core_family"
+          ],
+          "type": "object"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/$defs/scheme_result"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1"
+        },
+        "verify_clock_hz": {
+          "additionalProperties": false,
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "origin": {
+              "$ref": "#/$defs/origin"
+            },
+            "value": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "value",
+            "origin",
+            "note"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "profile",
+        "verify_clock_hz",
+        "budgets",
+        "results"
+      ],
+      "title": "fit_check output",
+      "type": "object"
+    },
+    "title": "Check PQ verify fit on a target"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "PQ secure boot migration report"
+    },
+    "description": "Produce a migration plan for moving a project's secure boot to post-quantum signatures: risk level (from device end-of-life vs classical signature deprecation 2030 / disallow 2035, configurable), recommended scheme and backend (esp-pqc, wolfBoot or mcuboot), ordered steps, blockers (e.g. ROM verifies the bootloader classically, digest burned in eFuse, bootloader not field-updatable), hardware tests, and a 'What this does not check' list. Returns JSON plus a Markdown rendering in `markdown`. recommendation_confirmed=false means the resource fit is unknown and must be measured. Read only.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "deployment_year": {
+          "description": "Defaults to the current year.",
+          "maximum": 2100,
+          "minimum": 2000,
+          "type": "integer"
+        },
+        "deprecate_year": {
+          "default": 2030,
+          "description": "Year after which classical 112-bit signatures are deprecated (NIST IR 8547 ipd).",
+          "type": "integer"
+        },
+        "device_lifetime_years": {
+          "maximum": 50,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "disallow_year": {
+          "default": 2035,
+          "description": "Year after which classical signatures are disallowed (NIST IR 8547 ipd).",
+          "type": "integer"
+        },
+        "image_path": {
+          "description": "Optional signed image to strengthen detection evidence.",
+          "type": "string"
+        },
+        "project_dir": {
+          "type": "string"
+        },
+        "target_profile": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_dir",
+        "target_profile",
+        "device_lifetime_years"
+      ],
+      "title": "migration_report input",
+      "type": "object"
+    },
+    "name": "migration_report",
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "backend_maturity": {
+          "type": "string"
+        },
+        "blockers": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "detail": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "severity": {
+                "enum": [
+                  "blocking",
+                  "major",
+                  "minor"
+                ],
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "severity",
+              "title",
+              "detail"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "detection": {
+          "description": "Full detect_boot_scheme output.",
+          "type": "object"
+        },
+        "end_of_life_year": {
+          "type": "integer"
+        },
+        "fit": {
+          "description": "Full fit_check output.",
+          "type": "object"
+        },
+        "hardware_tests": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "markdown": {
+          "description": "Human-readable report.",
+          "type": "string"
+        },
+        "not_checked": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "recommendation_confirmed": {
+          "description": "False when the recommended scheme's fit_check result is unknown; hardware measurement is then required.",
+          "type": "boolean"
+        },
+        "recommended_backend": {
+          "enum": [
+            "esp-pqc",
+            "wolfboot",
+            "mcuboot",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recommended_scheme": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "risk_level": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "type": "string"
+        },
+        "risk_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1"
+        },
+        "steps": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "detail": {
+                "type": "string"
+              },
+              "order": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order",
+              "title",
+              "detail"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "risk_level",
+        "risk_reasons",
+        "end_of_life_year",
+        "recommended_scheme",
+        "recommendation_confirmed",
+        "recommended_backend",
+        "backend_maturity",
+        "steps",
+        "blockers",
+        "hardware_tests",
+        "not_checked",
+        "detection",
+        "fit",
+        "markdown"
+      ],
+      "title": "migration_report output",
+      "type": "object"
+    },
+    "title": "PQ secure boot migration report"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List target profiles"
+    },
+    "description": "List target chip profiles usable as target_profile (id, core, core family, max clock, SRAM, flash, boot family). Values are cited from datasheets. Read only.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {},
+      "title": "list_profiles input",
+      "type": "object"
+    },
+    "name": "list_profiles",
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "profiles": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "boot_family": {
+                "enum": [
+                  "esp-idf",
+                  "generic-mcu"
+                ],
+                "type": "string"
+              },
+              "core": {
+                "type": "string"
+              },
+              "core_family": {
+                "type": "string"
+              },
+              "flash_bytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "max_clock_hz": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "sram_bytes": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "core",
+              "core_family",
+              "max_clock_hz",
+              "sram_bytes",
+              "flash_bytes",
+              "boot_family"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1"
+        }
+      },
+      "required": [
+        "schema_version",
+        "profiles"
+      ],
+      "title": "list_profiles output",
+      "type": "object"
+    },
+    "title": "List target profiles"
+  },
+  {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "readOnlyHint": true,
+      "title": "List benchmark data"
+    },
+    "description": "List the cited benchmark entries behind fit_check (verify cycles, stack, code size, key and signature sizes), optionally filtered by scheme, core_family or kind (measured = pq-embed hardware harness, published = third-party source). Each entry has a source URL. Read only.",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "core_family": {
+          "description": "Filter by core family, e.g. cortex-m4.",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "measured",
+            "published"
+          ],
+          "type": "string"
+        },
+        "scheme": {
+          "description": "Filter by scheme id, e.g. ml-dsa-65.",
+          "type": "string"
+        }
+      },
+      "title": "list_benchmarks input",
+      "type": "object"
+    },
+    "name": "list_benchmarks",
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "additionalProperties": false,
+      "properties": {
+        "entries": {
+          "items": {
+            "description": "A benchmark entry as defined in schemas/data/benchmark_file.json $defs/entry.",
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "1"
+        }
+      },
+      "required": [
+        "schema_version",
+        "entries"
+      ],
+      "title": "list_benchmarks output",
+      "type": "object"
+    },
+    "title": "List benchmark data"
+  }
+]
