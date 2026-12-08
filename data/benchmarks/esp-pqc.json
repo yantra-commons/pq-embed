@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "source_id": "esp-pqc",
+  "description": "Cycle counts published in the esp-pqc pqc_boot_verify example log. The chip is not named; the example supports ESP32-C3, C5, C6 (README line 1) and S31 (CMakeLists.txt line 27).",
+  "entries": [
+    {
+      "id": "esp-pqc.ml-dsa-65.bootloader.verify_cycles",
+      "scheme": "ml-dsa-65",
+      "implementation": "esp-pqc/liboqs",
+      "portable": true,
+      "metric": "verify_cycles",
+      "value": 3533980,
+      "unit": "cycles",
+      "stat": "single",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "espressif-pqc-example-unspecified",
+        "chip": null,
+        "board": null,
+        "clock_hz": 80000000,
+        "toolchain": null
+      },
+      "source": {
+        "url": "https://github.com/espressif/esp-pqc/blob/37953195672cbc7502b06fc845fc9219627f31fd/examples/pqc_boot_verify/README.md?plain=1#L137",
+        "file": "refs/esp-pqc/examples/pqc_boot_verify/README.md",
+        "line": 137
+      },
+      "notes": "Example output 'PQC: ML-DSA-65 verify: 3533980 cycles, 44174 us, 44 ms (CPU 80 MHz)' in the 2nd stage bootloader. The README says counts depend on the chip and bootloader clock."
+    },
+    {
+      "id": "esp-pqc.rsa-3072.bootloader.verify_cycles",
+      "scheme": "rsa-3072",
+      "implementation": "esp-idf/secure_boot_v2",
+      "portable": false,
+      "metric": "verify_cycles",
+      "value": 1095604,
+      "unit": "cycles",
+      "stat": "single",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "espressif-pqc-example-unspecified",
+        "chip": null,
+        "board": null,
+        "clock_hz": null,
+        "toolchain": null
+      },
+      "source": {
+        "url": "https://github.com/espressif/esp-pqc/blob/37953195672cbc7502b06fc845fc9219627f31fd/examples/pqc_boot_verify/README.md?plain=1#L141",
+        "file": "refs/esp-pqc/examples/pqc_boot_verify/README.md",
+        "line": 141
+      },
+      "notes": "Example output 'RSA verify: 1095604 cycles, 13695 us, 13 ms' for the classical SBV2 check in the same boot. Clock not printed on this line."
+    }
+  ]
+}

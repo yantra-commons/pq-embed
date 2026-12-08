@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "stm32l4r5",
+  "name": "ST STM32L4R5ZI (NUCLEO-L4R5ZI, pqm4 board)",
+  "chip": "STM32L4R5ZI",
+  "core": "Arm Cortex-M4 with FPU",
+  "core_family": "cortex-m4",
+  "cycle_compatible_core_families": [
+    "cortex-m4"
+  ],
+  "max_clock_hz": 120000000,
+  "sram_bytes": 655360,
+  "flash_bytes": 2097152,
+  "boot_family": "generic-mcu",
+  "default_verify_clock_hz": 120000000,
+  "default_verify_clock_note": "Assumes the bootloader runs at the maximum clock. pqm4 cycle counts were taken at 20 MHz with 0 flash wait states; at 120 MHz flash wait states can add cycles that clock scaling does not model.",
+  "facts": [
+    {
+      "field": "core",
+      "quote": "Arm Cortex-M4 32-bit RISC core",
+      "url": "https://www.st.com/resource/en/datasheet/stm32l4r5zi.pdf"
+    },
+    {
+      "field": "max_clock_hz",
+      "quote": "They operate at a frequency of up to 120 MHz.",
+      "url": "https://www.st.com/resource/en/datasheet/stm32l4r5zi.pdf"
+    },
+    {
+      "field": "sram_bytes",
+      "quote": "640 Kbytes of SRAM",
+      "url": "https://www.st.com/resource/en/datasheet/stm32l4r5zi.pdf"
+    },
+    {
+      "field": "flash_bytes",
+      "quote": "2 Mbytes of Flash memory",
+      "url": "https://www.st.com/resource/en/datasheet/stm32l4r5zi.pdf"
+    }
+  ],
+  "notes": "cortex-m4 cycle counts scale to this chip because pqm4 measured them on this exact part (NUCLEO-L4R5ZI). Kbytes/Mbytes taken as 1024-based."
+}

@@ -1,0 +1,757 @@
+{
+  "schema_version": 1,
+  "source_id": "pqm4",
+  "description": "pqm4 Cortex-M4 verify benchmarks from results/*.md at commit 1e8dc49a41a51682a944db28d47ff71e6cc48696 (NUCLEO-L4R5ZI, 20 MHz, CLOCK_BENCHMARK).",
+  "entries": [
+    {
+      "id": "pqm4.ml-dsa-44.clean.verify_cycles",
+      "scheme": "ml-dsa-44",
+      "implementation": "pqm4/clean",
+      "portable": true,
+      "metric": "verify_cycles",
+      "value": 1951884,
+      "unit": "cycles",
+      "stat": "mean",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/speed/ml-dsa.md?plain=1#L17",
+        "file": "refs/pqm4/results/speed/ml-dsa.md",
+        "line": 17
+      },
+      "notes": "crypto_sign_open, average over the executions stated in the source row."
+    },
+    {
+      "id": "pqm4.ml-dsa-44.m4f.verify_cycles",
+      "scheme": "ml-dsa-44",
+      "implementation": "pqm4/m4f",
+      "portable": false,
+      "metric": "verify_cycles",
+      "value": 1420317,
+      "unit": "cycles",
+      "stat": "mean",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/speed/ml-dsa.md?plain=1#L18",
+        "file": "refs/pqm4/results/speed/ml-dsa.md",
+        "line": 18
+      },
+      "notes": "crypto_sign_open, average over the executions stated in the source row."
+    },
+    {
+      "id": "pqm4.ml-dsa-44.m4fstack.verify_cycles",
+      "scheme": "ml-dsa-44",
+      "implementation": "pqm4/m4fstack",
+      "portable": false,
+      "metric": "verify_cycles",
+      "value": 2914021,
+      "unit": "cycles",
+      "stat": "mean",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/speed/ml-dsa.md?plain=1#L19",
+        "file": "refs/pqm4/results/speed/ml-dsa.md",
+        "line": 19
+      },
+      "notes": "crypto_sign_open, average over the executions stated in the source row."
+    },
+    {
+      "id": "pqm4.ml-dsa-44.clean.verify_stack_bytes",
+      "scheme": "ml-dsa-44",
+      "implementation": "pqm4/clean",
+      "portable": true,
+      "metric": "verify_stack_bytes",
+      "value": 36304,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L16",
+        "file": "refs/pqm4/results/stack/ml-dsa.md",
+        "line": 16
+      },
+      "notes": "Excludes key and signature buffers (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-44.m4f.verify_stack_bytes",
+      "scheme": "ml-dsa-44",
+      "implementation": "pqm4/m4f",
+      "portable": false,
+      "metric": "verify_stack_bytes",
+      "value": 8912,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L17",
+        "file": "refs/pqm4/results/stack/ml-dsa.md",
+        "line": 17
+      },
+      "notes": "Excludes key and signature buffers (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-44.m4fstack.verify_stack_bytes",
+      "scheme": "ml-dsa-44",
+      "implementation": "pqm4/m4fstack",
+      "portable": false,
+      "metric": "verify_stack_bytes",
+      "value": 2576,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L18",
+        "file": "refs/pqm4/results/stack/ml-dsa.md",
+        "line": 18
+      },
+      "notes": "Excludes key and signature buffers (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-44.clean.verify_code_bytes",
+      "scheme": "ml-dsa-44",
+      "implementation": "pqm4/clean",
+      "portable": true,
+      "metric": "verify_code_bytes",
+      "value": 8288,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "scheme_only",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/size/ml-dsa.md?plain=1#L15",
+        "file": "refs/pqm4/results/size/ml-dsa.md",
+        "line": 15
+      },
+      "notes": "Total of .text/.data/.bss for the scheme; excludes common code such as hashing (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-44.m4f.verify_code_bytes",
+      "scheme": "ml-dsa-44",
+      "implementation": "pqm4/m4f",
+      "portable": false,
+      "metric": "verify_code_bytes",
+      "value": 19456,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "scheme_only",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/size/ml-dsa.md?plain=1#L16",
+        "file": "refs/pqm4/results/size/ml-dsa.md",
+        "line": 16
+      },
+      "notes": "Total of .text/.data/.bss for the scheme; excludes common code such as hashing (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-44.m4fstack.verify_code_bytes",
+      "scheme": "ml-dsa-44",
+      "implementation": "pqm4/m4fstack",
+      "portable": false,
+      "metric": "verify_code_bytes",
+      "value": 23644,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "scheme_only",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/size/ml-dsa.md?plain=1#L17",
+        "file": "refs/pqm4/results/size/ml-dsa.md",
+        "line": 17
+      },
+      "notes": "Total of .text/.data/.bss for the scheme; excludes common code such as hashing (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-65.clean.verify_cycles",
+      "scheme": "ml-dsa-65",
+      "implementation": "pqm4/clean",
+      "portable": true,
+      "metric": "verify_cycles",
+      "value": 3211332,
+      "unit": "cycles",
+      "stat": "mean",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/speed/ml-dsa.md?plain=1#L20",
+        "file": "refs/pqm4/results/speed/ml-dsa.md",
+        "line": 20
+      },
+      "notes": "crypto_sign_open, average over the executions stated in the source row."
+    },
+    {
+      "id": "pqm4.ml-dsa-65.m4f.verify_cycles",
+      "scheme": "ml-dsa-65",
+      "implementation": "pqm4/m4f",
+      "portable": false,
+      "metric": "verify_cycles",
+      "value": 2415782,
+      "unit": "cycles",
+      "stat": "mean",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/speed/ml-dsa.md?plain=1#L21",
+        "file": "refs/pqm4/results/speed/ml-dsa.md",
+        "line": 21
+      },
+      "notes": "crypto_sign_open, average over the executions stated in the source row."
+    },
+    {
+      "id": "pqm4.ml-dsa-65.m4fstack.verify_cycles",
+      "scheme": "ml-dsa-65",
+      "implementation": "pqm4/m4fstack",
+      "portable": false,
+      "metric": "verify_cycles",
+      "value": 5114438,
+      "unit": "cycles",
+      "stat": "mean",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/speed/ml-dsa.md?plain=1#L22",
+        "file": "refs/pqm4/results/speed/ml-dsa.md",
+        "line": 22
+      },
+      "notes": "crypto_sign_open, average over the executions stated in the source row."
+    },
+    {
+      "id": "pqm4.ml-dsa-65.clean.verify_stack_bytes",
+      "scheme": "ml-dsa-65",
+      "implementation": "pqm4/clean",
+      "portable": true,
+      "metric": "verify_stack_bytes",
+      "value": 57736,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L19",
+        "file": "refs/pqm4/results/stack/ml-dsa.md",
+        "line": 19
+      },
+      "notes": "Excludes key and signature buffers (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-65.m4f.verify_stack_bytes",
+      "scheme": "ml-dsa-65",
+      "implementation": "pqm4/m4f",
+      "portable": false,
+      "metric": "verify_stack_bytes",
+      "value": 9888,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L20",
+        "file": "refs/pqm4/results/stack/ml-dsa.md",
+        "line": 20
+      },
+      "notes": "Excludes key and signature buffers (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-65.m4fstack.verify_stack_bytes",
+      "scheme": "ml-dsa-65",
+      "implementation": "pqm4/m4fstack",
+      "portable": false,
+      "metric": "verify_stack_bytes",
+      "value": 2576,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L21",
+        "file": "refs/pqm4/results/stack/ml-dsa.md",
+        "line": 21
+      },
+      "notes": "Excludes key and signature buffers (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-65.clean.verify_code_bytes",
+      "scheme": "ml-dsa-65",
+      "implementation": "pqm4/clean",
+      "portable": true,
+      "metric": "verify_code_bytes",
+      "value": 7900,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "scheme_only",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/size/ml-dsa.md?plain=1#L18",
+        "file": "refs/pqm4/results/size/ml-dsa.md",
+        "line": 18
+      },
+      "notes": "Total of .text/.data/.bss for the scheme; excludes common code such as hashing (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-65.m4f.verify_code_bytes",
+      "scheme": "ml-dsa-65",
+      "implementation": "pqm4/m4f",
+      "portable": false,
+      "metric": "verify_code_bytes",
+      "value": 19060,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "scheme_only",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/size/ml-dsa.md?plain=1#L19",
+        "file": "refs/pqm4/results/size/ml-dsa.md",
+        "line": 19
+      },
+      "notes": "Total of .text/.data/.bss for the scheme; excludes common code such as hashing (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-65.m4fstack.verify_code_bytes",
+      "scheme": "ml-dsa-65",
+      "implementation": "pqm4/m4fstack",
+      "portable": false,
+      "metric": "verify_code_bytes",
+      "value": 23004,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "scheme_only",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/size/ml-dsa.md?plain=1#L20",
+        "file": "refs/pqm4/results/size/ml-dsa.md",
+        "line": 20
+      },
+      "notes": "Total of .text/.data/.bss for the scheme; excludes common code such as hashing (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-87.clean.verify_cycles",
+      "scheme": "ml-dsa-87",
+      "implementation": "pqm4/clean",
+      "portable": true,
+      "metric": "verify_cycles",
+      "value": 5364286,
+      "unit": "cycles",
+      "stat": "mean",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/speed/ml-dsa.md?plain=1#L23",
+        "file": "refs/pqm4/results/speed/ml-dsa.md",
+        "line": 23
+      },
+      "notes": "crypto_sign_open, average over the executions stated in the source row."
+    },
+    {
+      "id": "pqm4.ml-dsa-87.m4f.verify_cycles",
+      "scheme": "ml-dsa-87",
+      "implementation": "pqm4/m4f",
+      "portable": false,
+      "metric": "verify_cycles",
+      "value": 4193890,
+      "unit": "cycles",
+      "stat": "mean",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/speed/ml-dsa.md?plain=1#L24",
+        "file": "refs/pqm4/results/speed/ml-dsa.md",
+        "line": 24
+      },
+      "notes": "crypto_sign_open, average over the executions stated in the source row."
+    },
+    {
+      "id": "pqm4.ml-dsa-87.m4fstack.verify_cycles",
+      "scheme": "ml-dsa-87",
+      "implementation": "pqm4/m4fstack",
+      "portable": false,
+      "metric": "verify_cycles",
+      "value": 8744077,
+      "unit": "cycles",
+      "stat": "mean",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/speed/ml-dsa.md?plain=1#L25",
+        "file": "refs/pqm4/results/speed/ml-dsa.md",
+        "line": 25
+      },
+      "notes": "crypto_sign_open, average over the executions stated in the source row."
+    },
+    {
+      "id": "pqm4.ml-dsa-87.clean.verify_stack_bytes",
+      "scheme": "ml-dsa-87",
+      "implementation": "pqm4/clean",
+      "portable": true,
+      "metric": "verify_stack_bytes",
+      "value": 92840,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L22",
+        "file": "refs/pqm4/results/stack/ml-dsa.md",
+        "line": 22
+      },
+      "notes": "Excludes key and signature buffers (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-87.m4f.verify_stack_bytes",
+      "scheme": "ml-dsa-87",
+      "implementation": "pqm4/m4f",
+      "portable": false,
+      "metric": "verify_stack_bytes",
+      "value": 12056,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L23",
+        "file": "refs/pqm4/results/stack/ml-dsa.md",
+        "line": 23
+      },
+      "notes": "Excludes key and signature buffers (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-87.m4fstack.verify_stack_bytes",
+      "scheme": "ml-dsa-87",
+      "implementation": "pqm4/m4fstack",
+      "portable": false,
+      "metric": "verify_stack_bytes",
+      "value": 2680,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L24",
+        "file": "refs/pqm4/results/stack/ml-dsa.md",
+        "line": 24
+      },
+      "notes": "Excludes key and signature buffers (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-87.clean.verify_code_bytes",
+      "scheme": "ml-dsa-87",
+      "implementation": "pqm4/clean",
+      "portable": true,
+      "metric": "verify_code_bytes",
+      "value": 8240,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "scheme_only",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/size/ml-dsa.md?plain=1#L21",
+        "file": "refs/pqm4/results/size/ml-dsa.md",
+        "line": 21
+      },
+      "notes": "Total of .text/.data/.bss for the scheme; excludes common code such as hashing (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-87.m4f.verify_code_bytes",
+      "scheme": "ml-dsa-87",
+      "implementation": "pqm4/m4f",
+      "portable": false,
+      "metric": "verify_code_bytes",
+      "value": 19460,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "scheme_only",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/size/ml-dsa.md?plain=1#L22",
+        "file": "refs/pqm4/results/size/ml-dsa.md",
+        "line": 22
+      },
+      "notes": "Total of .text/.data/.bss for the scheme; excludes common code such as hashing (pqm4 README)."
+    },
+    {
+      "id": "pqm4.ml-dsa-87.m4fstack.verify_code_bytes",
+      "scheme": "ml-dsa-87",
+      "implementation": "pqm4/m4fstack",
+      "portable": false,
+      "metric": "verify_code_bytes",
+      "value": 23420,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "scheme_only",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/size/ml-dsa.md?plain=1#L23",
+        "file": "refs/pqm4/results/size/ml-dsa.md",
+        "line": 23
+      },
+      "notes": "Total of .text/.data/.bss for the scheme; excludes common code such as hashing (pqm4 README)."
+    },
+    {
+      "id": "pqm4.slh-dsa-sha2-128s.ref.verify_cycles",
+      "scheme": "slh-dsa-sha2-128s",
+      "implementation": "pqm4/ref",
+      "portable": true,
+      "metric": "verify_cycles",
+      "value": 7469531,
+      "unit": "cycles",
+      "stat": "mean",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/speed/slh-dsa.md?plain=1#L16",
+        "file": "refs/pqm4/results/speed/slh-dsa.md",
+        "line": 16
+      },
+      "notes": "crypto_sign_open, average over the executions stated in the source row."
+    },
+    {
+      "id": "pqm4.slh-dsa-sha2-128s.ref.verify_stack_bytes",
+      "scheme": "slh-dsa-sha2-128s",
+      "implementation": "pqm4/ref",
+      "portable": true,
+      "metric": "verify_stack_bytes",
+      "value": 2320,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "full",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/slh-dsa.md?plain=1#L15",
+        "file": "refs/pqm4/results/stack/slh-dsa.md",
+        "line": 15
+      },
+      "notes": "Excludes key and signature buffers (pqm4 README)."
+    },
+    {
+      "id": "pqm4.slh-dsa-sha2-128s.ref.verify_code_bytes",
+      "scheme": "slh-dsa-sha2-128s",
+      "implementation": "pqm4/ref",
+      "portable": true,
+      "metric": "verify_code_bytes",
+      "value": 6444,
+      "unit": "bytes",
+      "stat": "single",
+      "scope": "scheme_only",
+      "kind": "published",
+      "platform": {
+        "core_family": "cortex-m4",
+        "chip": "STM32L4R5ZI",
+        "board": "nucleo-l4r5zi",
+        "clock_hz": 20000000,
+        "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 15.3.Rel1 (Build arm-15.149)) 15.3.1 20260627"
+      },
+      "source": {
+        "url": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/size/slh-dsa.md?plain=1#L14",
+        "file": "refs/pqm4/results/size/slh-dsa.md",
+        "line": 14
+      },
+      "notes": "Total of .text/.data/.bss for the scheme; excludes common code such as hashing (pqm4 README)."
+    }
+  ]
+}

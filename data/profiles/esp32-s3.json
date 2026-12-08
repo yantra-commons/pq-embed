@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "esp32-s3",
+  "name": "Espressif ESP32-S3",
+  "chip": "ESP32-S3",
+  "core": "Xtensa LX7 dual-core",
+  "core_family": "xtensa-lx7",
+  "cycle_compatible_core_families": [],
+  "max_clock_hz": 240000000,
+  "sram_bytes": 524288,
+  "flash_bytes": null,
+  "boot_family": "esp-idf",
+  "default_verify_clock_hz": 80000000,
+  "default_verify_clock_note": "80 MHz is the CPU clock printed by the esp-pqc pqc_boot_verify example bootloader log (https://github.com/espressif/esp-pqc/blob/37953195672cbc7502b06fc845fc9219627f31fd/examples/pqc_boot_verify/README.md#L137). The real bootloader clock depends on chip and configuration; pass verify_clock_hz to override.",
+  "facts": [
+    {
+      "field": "core",
+      "quote": "Xtensa 32-bit LX7 dual-core microprocessor",
+      "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf"
+    },
+    {
+      "field": "max_clock_hz",
+      "quote": "Clock speed: up to 240 MHz",
+      "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf"
+    },
+    {
+      "field": "sram_bytes",
+      "quote": "512 KB on-chip SRAM",
+      "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf"
+    }
+  ],
+  "notes": "No Xtensa verify benchmark exists in the dataset, so verify time is unknown until measured with the M11 harness. Flash is external or in-package and varies by part, so flash_bytes is null. KB is taken as 1024 bytes."
+}

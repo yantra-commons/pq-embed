@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "rp2040",
+  "name": "Raspberry Pi RP2040",
+  "chip": "RP2040",
+  "core": "Dual Arm Cortex-M0+",
+  "core_family": "cortex-m0plus",
+  "cycle_compatible_core_families": [],
+  "max_clock_hz": 133000000,
+  "sram_bytes": 270336,
+  "flash_bytes": null,
+  "boot_family": "generic-mcu",
+  "default_verify_clock_hz": 133000000,
+  "default_verify_clock_note": "Assumes the bootloader runs at 133 MHz, the datasheet clock.",
+  "facts": [
+    {
+      "field": "core",
+      "quote": "Dual ARM Cortex-M0+ @ 133 MHz",
+      "url": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-2-rp2040-datasheet.pdf"
+    },
+    {
+      "field": "max_clock_hz",
+      "quote": "Dual ARM Cortex-M0+ @ 133 MHz",
+      "url": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-2-rp2040-datasheet.pdf"
+    },
+    {
+      "field": "sram_bytes",
+      "quote": "It is addressed as a single 264 kB region",
+      "url": "https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-2-rp2040-datasheet.pdf"
+    }
+  ],
+  "notes": "Cortex-M0+ (ARMv6-M) cannot run pqm4's m4f assembly; only portable implementations are eligible and their cycle counts are not scaled from Cortex-M4. Flash is off-chip QSPI (up to 16 MB), so flash_bytes is null. kB taken as 1024 bytes."
+}

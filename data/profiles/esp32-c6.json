@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "esp32-c6",
+  "name": "Espressif ESP32-C6",
+  "chip": "ESP32-C6",
+  "core": "RISC-V single-core (HP core)",
+  "core_family": "esp32c6-riscv",
+  "cycle_compatible_core_families": [
+    "espressif-pqc-example-unspecified"
+  ],
+  "max_clock_hz": 160000000,
+  "sram_bytes": 524288,
+  "flash_bytes": null,
+  "boot_family": "esp-idf",
+  "default_verify_clock_hz": 80000000,
+  "default_verify_clock_note": "80 MHz is the CPU clock printed by the esp-pqc pqc_boot_verify example bootloader log (https://github.com/espressif/esp-pqc/blob/37953195672cbc7502b06fc845fc9219627f31fd/examples/pqc_boot_verify/README.md#L137). The real bootloader clock depends on chip and configuration; pass verify_clock_hz to override.",
+  "facts": [
+    {
+      "field": "core",
+      "quote": "RISC-V single-core microprocessor",
+      "url": "https://documentation.espressif.com/esp32-c6_datasheet_en.pdf"
+    },
+    {
+      "field": "max_clock_hz",
+      "quote": "Clock speed: up to 160 MHz",
+      "url": "https://documentation.espressif.com/esp32-c6_datasheet_en.pdf"
+    },
+    {
+      "field": "sram_bytes",
+      "quote": "HP SRAM: 512 KB",
+      "url": "https://documentation.espressif.com/esp32-c6_datasheet_en.pdf"
+    }
+  ],
+  "notes": "espressif-pqc-example-unspecified is accepted for clock scaling because ESP32-C6 is one of the targets of the esp-pqc pqc_boot_verify example that published the cycle count (README line 1), but the log does not say which chip produced it; treat as indicative until measured. sram_bytes counts HP SRAM only (LP SRAM 16 KB excluded). KB is taken as 1024 bytes."
+}
