@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.bin binary
+*.pem text eol=lf
+tests/fixtures/** -text

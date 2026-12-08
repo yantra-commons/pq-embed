@@ -1,0 +1,12 @@
+pq-embed
+Copyright 2026 The pq-embed contributors
+
+This product includes data derived from the following projects, each under its own license:
+- pqm4 (https://github.com/mupq/pqm4): Cortex-M4 benchmark results.
+- esp-pqc (https://github.com/espressif/esp-pqc): published boot verification timings and the
+  signature block layout.
+- wolfBoot (https://github.com/wolfSSL/wolfBoot): key and signature size constants.
+- FIPS 204 and FIPS 205 (NIST): key and signature sizes.
+
+Test fixtures under tests/fixtures were produced with esptool/espsecure, esp-pqc pqc_sign.py,
+mcuboot imgtool and wolfBoot keytools using throwaway keys.

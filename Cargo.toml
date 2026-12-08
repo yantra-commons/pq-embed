@@ -1,0 +1,34 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/cli", "crates/mcp"]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/yantra-commons/pq-embed"
+homepage = "https://github.com/yantra-commons/pq-embed"
+authors = ["The pq-embed contributors"]
+keywords = ["post-quantum", "secure-boot", "embedded", "firmware", "ml-dsa"]
+categories = ["embedded", "command-line-utilities", "cryptography"]
+rust-version = "1.85"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+anyhow = "1.0"
+clap = { version = "4.6", features = ["derive", "env"] }
+tokio = { version = "1.54", features = ["macros", "rt-multi-thread", "io-std", "net", "signal", "sync"] }
+insta = { version = "1.49", features = ["json"] }
+proptest = "1.12"

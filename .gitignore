@@ -1,0 +1,9 @@
+/refs/
+/target/
+/.venv-tools/
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+*.pyc
+__pycache__/
+/tests/fixtures/*/keys/

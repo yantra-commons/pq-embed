@@ -1,0 +1,29 @@
+[package]
+name = "pq-embed"
+description = "Post-quantum secure boot migration analysis for embedded firmware (CLI)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "../../README.md"
+rust-version.workspace = true
+
+[[bin]]
+name = "pq-embed"
+path = "src/main.rs"
+
+[dependencies]
+pq_embed_core = { path = "../core" }
+clap.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true
