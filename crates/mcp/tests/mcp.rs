@@ -320,7 +320,7 @@ fn review_regressions_paths_and_years() {
     let s = server();
     // UNC/network paths are refused lexically (no SMB connection is attempted).
     for p in [
-        r"\attacker.invalid\share\x.bin",
+        r"\\attacker.invalid\share\x.bin",
         "//attacker.invalid/share/x.bin",
     ] {
         assert!(
