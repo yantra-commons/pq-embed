@@ -1,0 +1,53 @@
+---
+source: crates/core/tests/detect_esp.rs
+expression: v
+---
+{
+  "chain": [
+    {
+      "key_location": "eFuse SECURE_BOOT_DIGEST0..2 (32-byte SHA-256 digests)",
+      "mutable": "unknown",
+      "note": "Secure boot is not enabled in the analysed artifacts, so nothing verifies the bootloader.",
+      "scheme": "none",
+      "stage": "bootloader",
+      "verified_by": "unknown"
+    },
+    {
+      "key_location": "eFuse SECURE_BOOT_DIGEST0..2",
+      "mutable": "no",
+      "note": "Bootloader verifies the app with SBV2 against the eFuse digest (https://github.com/espressif/esp-idf/blob/69535ea1d4c87a04e97fe6a3976f86b3cad2eade/docs/en/security/secure-boot-v2.rst?plain=1#L86-L88).",
+      "scheme": "none",
+      "stage": "app",
+      "verified_by": "bootloader"
+    }
+  ],
+  "chip": "esp32c6",
+  "confidence": "high",
+  "evidence": [
+    {
+      "byte_offset": 12,
+      "excerpt": "chip_id 0x000d (esp32c6)",
+      "line": null,
+      "path": "<repo>/tests/fixtures/esp/esp32c6_unsigned.bin"
+    },
+    {
+      "byte_offset": 4176,
+      "excerpt": "image ends at 4176 with no Secure Boot V2 sector",
+      "line": null,
+      "path": "<repo>/tests/fixtures/esp/esp32c6_unsigned.bin"
+    }
+  ],
+  "field_changeable": "unknown",
+  "field_changeable_reason": "Secure boot is not enabled in the analysed artifacts; nothing is burned yet.",
+  "hash": null,
+  "key_digest_location": {
+    "detail": "SHA-256 digest of the SBV2 public key in an eFuse key block with KEY_PURPOSE SECURE_BOOT_DIGEST0..2 (up to 3 slots; 1 on ESP32 and ESP32-C2), https://github.com/espressif/esp-idf/blob/69535ea1d4c87a04e97fe6a3976f86b3cad2eade/docs/en/security/secure-boot-v2.rst?plain=1#L459-L471.",
+    "kind": "efuse"
+  },
+  "key_size_bits": null,
+  "platform": "esp-idf",
+  "pq_signatures": [],
+  "schema_version": "1",
+  "scheme": "none",
+  "warnings": []
+}

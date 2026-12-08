@@ -1,0 +1,53 @@
+---
+source: crates/core/tests/detect_esp.rs
+expression: v
+---
+{
+  "chain": [
+    {
+      "key_location": "eFuse SECURE_BOOT_DIGEST0..2 (32-byte SHA-256 digests)",
+      "mutable": "no",
+      "note": "ROM code cannot be changed and only verifies RSA-3072/ECDSA SBV2 blocks (https://github.com/espressif/esp-idf/blob/69535ea1d4c87a04e97fe6a3976f86b3cad2eade/docs/en/security/secure-boot-v2.rst?plain=1#L70); the second stage bootloader is non-OTA upgradeable (https://github.com/espressif/esp-idf/blob/69535ea1d4c87a04e97fe6a3976f86b3cad2eade/docs/en/security/secure-boot-v2.rst?plain=1#L704). Assumes the bootloader is signed like the app.",
+      "scheme": "rsa-3072",
+      "stage": "bootloader",
+      "verified_by": "rom"
+    },
+    {
+      "key_location": "eFuse SECURE_BOOT_DIGEST0..2",
+      "mutable": "no",
+      "note": "Bootloader verifies the app with SBV2 against the eFuse digest (https://github.com/espressif/esp-idf/blob/69535ea1d4c87a04e97fe6a3976f86b3cad2eade/docs/en/security/secure-boot-v2.rst?plain=1#L86-L88).",
+      "scheme": "rsa-3072",
+      "stage": "app",
+      "verified_by": "bootloader"
+    }
+  ],
+  "chip": "esp32s3",
+  "confidence": "high",
+  "evidence": [
+    {
+      "byte_offset": 12,
+      "excerpt": "chip_id 0x0009 (esp32s3)",
+      "line": null,
+      "path": "<repo>/tests/fixtures/esp/esp32s3_sbv2_rsa3072.bin"
+    },
+    {
+      "byte_offset": 8192,
+      "excerpt": "SBV2 block magic 0xe7, version 0x02 => rsa-3072 (1 valid block(s), CRC ok)",
+      "line": null,
+      "path": "<repo>/tests/fixtures/esp/esp32s3_sbv2_rsa3072.bin"
+    }
+  ],
+  "field_changeable": "limited",
+  "field_changeable_reason": "Digests are write-once eFuse. Unused slots can be programmed later and used ones revoked (https://github.com/espressif/esp-idf/blob/69535ea1d4c87a04e97fe6a3976f86b3cad2eade/docs/en/security/secure-boot-v2.rst?plain=1#L465-L469), but every slot holds only a 32-byte classical key digest, so no PQ key can be anchored in eFuse (https://github.com/espressif/esp-pqc/blob/37953195672cbc7502b06fc845fc9219627f31fd/README.md?plain=1#L12-L14).",
+  "hash": "sha256",
+  "key_digest_location": {
+    "detail": "SHA-256 digest of the SBV2 public key in an eFuse key block with KEY_PURPOSE SECURE_BOOT_DIGEST0..2 (up to 3 slots; 1 on ESP32 and ESP32-C2), https://github.com/espressif/esp-idf/blob/69535ea1d4c87a04e97fe6a3976f86b3cad2eade/docs/en/security/secure-boot-v2.rst?plain=1#L459-L471.",
+    "kind": "efuse"
+  },
+  "key_size_bits": 3072,
+  "platform": "esp-idf",
+  "pq_signatures": [],
+  "schema_version": "1",
+  "scheme": "rsa-3072",
+  "warnings": []
+}
