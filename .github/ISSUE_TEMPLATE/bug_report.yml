@@ -1,0 +1,32 @@
+name: Bug report
+description: Wrong result, crash or confusing output
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Security issues: please use Security > Report a vulnerability instead."
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: "pq-embed --version"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or MCP call
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, with evidence
+      description: For wrong detection or numbers, link the bootloader source, datasheet or log that shows the correct value.

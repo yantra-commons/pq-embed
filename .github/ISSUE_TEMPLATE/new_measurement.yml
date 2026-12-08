@@ -1,0 +1,31 @@
+name: New measurement
+description: Contribute verify cycles or stack measured on real hardware
+labels: [data]
+body:
+  - type: input
+    id: chip
+    attributes:
+      label: Chip and board
+      placeholder: "ESP32-C6, ESP32-C6-DevKitC-1"
+    validations:
+      required: true
+  - type: input
+    id: toolchain
+    attributes:
+      label: Toolchain and library versions
+      placeholder: "ESP-IDF v6.0, esp-pqc <commit>"
+    validations:
+      required: true
+  - type: input
+    id: log
+    attributes:
+      label: Link to the raw serial log
+    validations:
+      required: true
+  - type: textarea
+    id: lines
+    attributes:
+      label: Harness JSON lines
+      render: json
+    validations:
+      required: true
