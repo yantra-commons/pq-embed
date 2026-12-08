@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "list_benchmarks input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "scheme": { "type": "string", "description": "Filter by scheme id, e.g. ml-dsa-65." },
+    "core_family": { "type": "string", "description": "Filter by core family, e.g. cortex-m4." },
+    "kind": { "type": "string", "enum": ["measured", "published"] }
+  }
+}

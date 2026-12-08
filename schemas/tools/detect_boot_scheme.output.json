@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "detect_boot_scheme output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "platform", "chip", "scheme", "key_size_bits", "hash", "pq_signatures", "key_digest_location", "field_changeable", "field_changeable_reason", "chain", "evidence", "confidence", "warnings"],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "platform": { "type": "string", "enum": ["esp-idf", "mcuboot", "wolfboot", "unknown"] },
+    "chip": { "type": ["string", "null"], "description": "Chip name if known, e.g. esp32s3." },
+    "scheme": { "$ref": "#/$defs/scheme", "description": "Primary (classical or PQ) signature scheme protecting the application image." },
+    "key_size_bits": { "type": ["integer", "null"] },
+    "hash": { "type": ["string", "null"], "description": "Image digest algorithm, e.g. sha256." },
+    "pq_signatures": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["scheme", "evidence"], "properties": { "scheme": { "$ref": "#/$defs/scheme" }, "evidence": { "$ref": "#/$defs/evidence" } } }, "description": "Post-quantum signatures already present (esp-pqc block, wolfBoot primary or secondary PQ signature)." },
+    "key_digest_location": { "type": "object", "additionalProperties": false, "required": ["kind", "detail"], "properties": { "kind": { "type": "string", "enum": ["efuse", "bootloader_image", "otp", "image_tlv", "unknown"] }, "detail": { "type": "string" } } },
+    "field_changeable": { "$ref": "#/$defs/mutability" },
+    "field_changeable_reason": { "type": "string" },
+    "chain": { "type": "array", "items": { "$ref": "#/$defs/chain_link" } },
+    "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+    "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "scheme": { "type": "string", "enum": ["rsa-2048", "rsa-3072", "rsa-4096", "ecdsa-p192", "ecdsa-p256", "ecdsa-p384", "ecdsa-p521", "ed25519", "ed448", "ml-dsa-44", "ml-dsa-65", "ml-dsa-87", "lms", "xmss", "none", "unknown"] },
+    "mutability": { "type": "string", "enum": ["yes", "no", "limited", "unknown"] },
+    "evidence": { "type": "object", "additionalProperties": false, "required": ["path", "line", "byte_offset", "excerpt"], "properties": { "path": { "type": "string" }, "line": { "type": ["integer", "null"], "minimum": 1 }, "byte_offset": { "type": ["integer", "null"], "minimum": 0 }, "excerpt": { "type": "string" } } },
+    "chain_link": { "type": "object", "additionalProperties": false, "required": ["stage", "verified_by", "scheme", "key_location", "mutable", "note"], "properties": { "stage": { "type": "string", "enum": ["bootloader", "app"] }, "verified_by": { "type": "string", "enum": ["rom", "bootloader", "unknown"] }, "scheme": { "$ref": "#/$defs/scheme" }, "key_location": { "type": "string" }, "mutable": { "$ref": "#/$defs/mutability" }, "note": { "type": "string" } } }
+  }
+}

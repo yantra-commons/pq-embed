@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "migration_report input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project_dir", "target_profile", "device_lifetime_years"],
+  "properties": {
+    "project_dir": { "type": "string" },
+    "image_path": { "type": "string", "description": "Optional signed image to strengthen detection evidence." },
+    "target_profile": { "type": "string" },
+    "device_lifetime_years": { "type": "integer", "minimum": 0, "maximum": 50 },
+    "deployment_year": { "type": "integer", "minimum": 2000, "maximum": 2100, "description": "Defaults to the current year." },
+    "deprecate_year": { "type": "integer", "default": 2030, "description": "Year after which classical 112-bit signatures are deprecated (NIST IR 8547 ipd)." },
+    "disallow_year": { "type": "integer", "default": 2035, "description": "Year after which classical signatures are disallowed (NIST IR 8547 ipd)." }
+  }
+}

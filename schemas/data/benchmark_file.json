@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pq-embed benchmark data file",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source_id", "description", "entries"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "source_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "description": { "type": "string" },
+    "entries": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "scheme", "implementation", "portable", "metric", "value", "unit", "stat", "scope", "kind", "platform", "source"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+        "scheme": { "type": "string", "enum": ["ml-dsa-44", "ml-dsa-65", "ml-dsa-87", "slh-dsa-sha2-128s", "lms-sha256-h10-w8", "ecdsa-p256", "rsa-3072"] },
+        "implementation": { "type": "string", "description": "e.g. pqm4/m4f, pqm4/clean, esp-pqc/liboqs, standard (for sizes)." },
+        "portable": { "type": "boolean", "description": "True if the implementation is portable C usable on any core." },
+        "metric": { "type": "string", "enum": ["verify_cycles", "verify_stack_bytes", "verify_code_bytes", "signature_bytes", "public_key_bytes"] },
+        "value": { "type": "number", "minimum": 0 },
+        "unit": { "type": "string", "enum": ["cycles", "bytes"] },
+        "stat": { "type": "string", "enum": ["mean", "min", "max", "single", "constant"] },
+        "scope": { "type": "string", "enum": ["full", "scheme_only"], "description": "scheme_only: excludes shared code such as hash functions (pqm4 code size)." },
+        "kind": { "type": "string", "enum": ["measured", "published"] },
+        "platform": {
+          "type": "object", "additionalProperties": false,
+          "required": ["core_family", "chip", "board", "clock_hz", "toolchain"],
+          "properties": {
+            "core_family": { "type": "string", "description": "any (for size constants), cortex-m4, espressif-riscv-unspecified, esp32c6, xtensa-lx7, cortex-m0plus, ..." },
+            "chip": { "type": ["string", "null"] },
+            "board": { "type": ["string", "null"] },
+            "clock_hz": { "type": ["integer", "null"] },
+            "toolchain": { "type": ["string", "null"] }
+          }
+        },
+        "source": {
+          "type": "object", "additionalProperties": false,
+          "required": ["url"],
+          "properties": {
+            "url": { "type": "string", "minLength": 8 },
+            "file": { "type": "string" },
+            "line": { "type": "integer", "minimum": 1 },
+            "retrieved": { "type": "string" }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "detect_boot_scheme input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "project_dir": { "type": "string", "description": "Firmware project directory (ESP-IDF, mcuboot/Zephyr or wolfBoot). Configuration files such as sdkconfig, .config, prj.conf are read." },
+    "image_path": { "type": "string", "description": "Signed firmware image file (ESP app .bin, mcuboot signed .bin, wolfBoot *_signed.bin)." },
+    "platform": { "type": "string", "enum": ["auto", "esp-idf", "mcuboot", "wolfboot"], "default": "auto", "description": "Force a parser instead of auto-detecting." }
+  },
+  "anyOf": [ { "required": ["project_dir"] }, { "required": ["image_path"] } ]
+}

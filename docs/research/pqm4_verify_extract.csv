@@ -1,0 +1,163 @@
+scheme,implementation,metric,value,unit,source_file,source_line,platform
+ml-dsa-44,clean,verify_cycles_mean,2063096,cycles,refs/pqm4/benchmarks.csv,95,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,clean,verify_cycles_min,2062599,cycles,refs/pqm4/benchmarks.csv,95,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,clean,verify_cycles_max,2063590,cycles,refs/pqm4/benchmarks.csv,95,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,clean,verify_stack,36308,bytes,refs/pqm4/benchmarks.csv,241,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,clean,code_size_text,8212,bytes,refs/pqm4/benchmarks.csv,534,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,clean,code_size_total,8212,bytes,refs/pqm4/benchmarks.csv,534,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,m4f,verify_cycles_mean,1421623,cycles,refs/pqm4/benchmarks.csv,96,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,m4f,verify_cycles_min,1420738,cycles,refs/pqm4/benchmarks.csv,96,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,m4f,verify_cycles_max,1422362,cycles,refs/pqm4/benchmarks.csv,96,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,m4f,verify_stack,8912,bytes,refs/pqm4/benchmarks.csv,242,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,m4f,code_size_text,19592,bytes,refs/pqm4/benchmarks.csv,535,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,m4f,code_size_total,19592,bytes,refs/pqm4/benchmarks.csv,535,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,m4fstack,verify_cycles_mean,2873608,cycles,refs/pqm4/benchmarks.csv,97,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,m4fstack,verify_cycles_min,2818607,cycles,refs/pqm4/benchmarks.csv,97,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,m4fstack,verify_cycles_max,2919511,cycles,refs/pqm4/benchmarks.csv,97,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,m4fstack,verify_stack,2584,bytes,refs/pqm4/benchmarks.csv,243,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,m4fstack,code_size_text,23724,bytes,refs/pqm4/benchmarks.csv,536,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,m4fstack,code_size_total,23724,bytes,refs/pqm4/benchmarks.csv,536,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,clean,verify_cycles_mean,3377305,cycles,refs/pqm4/benchmarks.csv,98,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,clean,verify_cycles_min,3376896,cycles,refs/pqm4/benchmarks.csv,98,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,clean,verify_cycles_max,3377714,cycles,refs/pqm4/benchmarks.csv,98,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,clean,verify_stack,57736,bytes,refs/pqm4/benchmarks.csv,244,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,clean,code_size_text,7724,bytes,refs/pqm4/benchmarks.csv,537,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,clean,code_size_total,7724,bytes,refs/pqm4/benchmarks.csv,537,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,m4f,verify_cycles_mean,2415944,cycles,refs/pqm4/benchmarks.csv,99,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,m4f,verify_cycles_min,2415109,cycles,refs/pqm4/benchmarks.csv,99,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,m4f,verify_cycles_max,2416730,cycles,refs/pqm4/benchmarks.csv,99,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,m4f,verify_stack,9888,bytes,refs/pqm4/benchmarks.csv,245,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,m4f,code_size_text,19328,bytes,refs/pqm4/benchmarks.csv,538,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,m4f,code_size_total,19328,bytes,refs/pqm4/benchmarks.csv,538,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,m4fstack,verify_cycles_mean,5036662,cycles,refs/pqm4/benchmarks.csv,100,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,m4fstack,verify_cycles_min,4991327,cycles,refs/pqm4/benchmarks.csv,100,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,m4fstack,verify_cycles_max,5080368,cycles,refs/pqm4/benchmarks.csv,100,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,m4fstack,verify_stack,2584,bytes,refs/pqm4/benchmarks.csv,246,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,m4fstack,code_size_text,23044,bytes,refs/pqm4/benchmarks.csv,539,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-65,m4fstack,code_size_total,23044,bytes,refs/pqm4/benchmarks.csv,539,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,clean,verify_cycles_mean,5610203,cycles,refs/pqm4/benchmarks.csv,101,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,clean,verify_cycles_min,5609675,cycles,refs/pqm4/benchmarks.csv,101,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,clean,verify_cycles_max,5610695,cycles,refs/pqm4/benchmarks.csv,101,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,clean,verify_stack,92948,bytes,refs/pqm4/benchmarks.csv,247,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,clean,code_size_text,8036,bytes,refs/pqm4/benchmarks.csv,540,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,clean,code_size_total,8036,bytes,refs/pqm4/benchmarks.csv,540,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,m4f,verify_cycles_mean,4193104,cycles,refs/pqm4/benchmarks.csv,102,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,m4f,verify_cycles_min,4191862,cycles,refs/pqm4/benchmarks.csv,102,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,m4f,verify_cycles_max,4194249,cycles,refs/pqm4/benchmarks.csv,102,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,m4f,verify_stack,12060,bytes,refs/pqm4/benchmarks.csv,248,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,m4f,code_size_text,19500,bytes,refs/pqm4/benchmarks.csv,541,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,m4f,code_size_total,19500,bytes,refs/pqm4/benchmarks.csv,541,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,m4fstack,verify_cycles_mean,8528560,cycles,refs/pqm4/benchmarks.csv,103,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,m4fstack,verify_cycles_min,8479934,cycles,refs/pqm4/benchmarks.csv,103,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,m4fstack,verify_cycles_max,8572492,cycles,refs/pqm4/benchmarks.csv,103,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,m4fstack,verify_stack,2584,bytes,refs/pqm4/benchmarks.csv,249,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,m4fstack,code_size_text,23468,bytes,refs/pqm4/benchmarks.csv,542,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-87,m4fstack,code_size_total,23468,bytes,refs/pqm4/benchmarks.csv,542,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+sphincs-sha2-128s-simple,clean,verify_cycles_mean,7471794,cycles,refs/pqm4/benchmarks.csv,136,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+sphincs-sha2-128s-simple,clean,verify_cycles_min,7228491,cycles,refs/pqm4/benchmarks.csv,136,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+sphincs-sha2-128s-simple,clean,verify_cycles_max,7797915,cycles,refs/pqm4/benchmarks.csv,136,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+sphincs-sha2-128s-simple,clean,verify_stack,1968,bytes,refs/pqm4/benchmarks.csv,282,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+sphincs-sha2-128s-simple,clean,code_size_text,5264,bytes,refs/pqm4/benchmarks.csv,575,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+sphincs-sha2-128s-simple,clean,code_size_total,5264,bytes,refs/pqm4/benchmarks.csv,575,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+sphincs-shake-128s-simple,clean,verify_cycles_mean,24366771,cycles,refs/pqm4/benchmarks.csv,142,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+sphincs-shake-128s-simple,clean,verify_cycles_min,22962144,cycles,refs/pqm4/benchmarks.csv,142,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+sphincs-shake-128s-simple,clean,verify_cycles_max,25470425,cycles,refs/pqm4/benchmarks.csv,142,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+sphincs-shake-128s-simple,clean,verify_stack,1872,bytes,refs/pqm4/benchmarks.csv,288,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+sphincs-shake-128s-simple,clean,code_size_text,4492,bytes,refs/pqm4/benchmarks.csv,581,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+sphincs-shake-128s-simple,clean,code_size_total,4492,bytes,refs/pqm4/benchmarks.csv,581,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-512,m4f,verify_cycles_mean,396949,cycles,refs/pqm4/benchmarks.csv,57,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-512,m4f,verify_cycles_min,390368,cycles,refs/pqm4/benchmarks.csv,57,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-512,m4f,verify_cycles_max,406553,cycles,refs/pqm4/benchmarks.csv,57,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-512,m4f,verify_stack,2976,bytes,refs/pqm4/benchmarks.csv,203,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-512,m4f,code_size_text,103789,bytes,refs/pqm4/benchmarks.csv,496,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-512,m4f,code_size_total,103789,bytes,refs/pqm4/benchmarks.csv,496,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-512,ref,verify_cycles_mean,731387,cycles,refs/pqm4/benchmarks.csv,58,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-512,ref,verify_cycles_min,714301,cycles,refs/pqm4/benchmarks.csv,58,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-512,ref,verify_cycles_max,738870,cycles,refs/pqm4/benchmarks.csv,58,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-512,ref,verify_stack,3260,bytes,refs/pqm4/benchmarks.csv,204,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-512,ref,code_size_text,103077,bytes,refs/pqm4/benchmarks.csv,497,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-512,ref,code_size_total,103077,bytes,refs/pqm4/benchmarks.csv,497,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-1024,m4f,verify_cycles_mean,793856,cycles,refs/pqm4/benchmarks.csv,55,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-1024,m4f,verify_cycles_min,782604,cycles,refs/pqm4/benchmarks.csv,55,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-1024,m4f,verify_cycles_max,799182,cycles,refs/pqm4/benchmarks.csv,55,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-1024,m4f,verify_stack,5024,bytes,refs/pqm4/benchmarks.csv,201,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-1024,m4f,code_size_text,103801,bytes,refs/pqm4/benchmarks.csv,494,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-1024,m4f,code_size_total,103801,bytes,refs/pqm4/benchmarks.csv,494,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-1024,ref,verify_cycles_mean,1461795,cycles,refs/pqm4/benchmarks.csv,56,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-1024,ref,verify_cycles_min,1444739,cycles,refs/pqm4/benchmarks.csv,56,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-1024,ref,verify_cycles_max,1469817,cycles,refs/pqm4/benchmarks.csv,56,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-1024,ref,verify_stack,5308,bytes,refs/pqm4/benchmarks.csv,202,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-1024,ref,code_size_text,103089,bytes,refs/pqm4/benchmarks.csv,495,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+fndsa_provisional-1024,ref,code_size_total,103089,bytes,refs/pqm4/benchmarks.csv,495,NUCLEO-L4R5ZI Cortex-M4 (pqm4 default board); clock per README.md:245 = 24MHz vs common/hal-opencm3.c:248-251 = 20 MHz
+ml-dsa-44,clean,verify_cycles_mean,1951884,cycles,refs/pqm4/results/speed/ml-dsa.md,17,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,clean,verify_cycles_min,1951562,cycles,refs/pqm4/results/speed/ml-dsa.md,17,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,clean,verify_cycles_max,1952292,cycles,refs/pqm4/results/speed/ml-dsa.md,17,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,clean,verify_stack,36304,bytes,refs/pqm4/results/stack/ml-dsa.md,16,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,clean,code_size_text,8288,bytes,refs/pqm4/results/size/ml-dsa.md,15,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,clean,code_size_total,8288,bytes,refs/pqm4/results/size/ml-dsa.md,15,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,m4f,verify_cycles_mean,1420317,cycles,refs/pqm4/results/speed/ml-dsa.md,18,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,m4f,verify_cycles_min,1419638,cycles,refs/pqm4/results/speed/ml-dsa.md,18,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,m4f,verify_cycles_max,1420929,cycles,refs/pqm4/results/speed/ml-dsa.md,18,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,m4f,verify_stack,8912,bytes,refs/pqm4/results/stack/ml-dsa.md,17,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,m4f,code_size_text,19456,bytes,refs/pqm4/results/size/ml-dsa.md,16,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,m4f,code_size_total,19456,bytes,refs/pqm4/results/size/ml-dsa.md,16,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,m4fstack,verify_cycles_mean,2914021,cycles,refs/pqm4/results/speed/ml-dsa.md,19,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,m4fstack,verify_cycles_min,2874744,cycles,refs/pqm4/results/speed/ml-dsa.md,19,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,m4fstack,verify_cycles_max,2946451,cycles,refs/pqm4/results/speed/ml-dsa.md,19,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,m4fstack,verify_stack,2576,bytes,refs/pqm4/results/stack/ml-dsa.md,18,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,m4fstack,code_size_text,23644,bytes,refs/pqm4/results/size/ml-dsa.md,17,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-44,m4fstack,code_size_total,23644,bytes,refs/pqm4/results/size/ml-dsa.md,17,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,clean,verify_cycles_mean,3211332,cycles,refs/pqm4/results/speed/ml-dsa.md,20,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,clean,verify_cycles_min,3211011,cycles,refs/pqm4/results/speed/ml-dsa.md,20,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,clean,verify_cycles_max,3211664,cycles,refs/pqm4/results/speed/ml-dsa.md,20,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,clean,verify_stack,57736,bytes,refs/pqm4/results/stack/ml-dsa.md,19,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,clean,code_size_text,7900,bytes,refs/pqm4/results/size/ml-dsa.md,18,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,clean,code_size_total,7900,bytes,refs/pqm4/results/size/ml-dsa.md,18,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,m4f,verify_cycles_mean,2415782,cycles,refs/pqm4/results/speed/ml-dsa.md,21,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,m4f,verify_cycles_min,2414950,cycles,refs/pqm4/results/speed/ml-dsa.md,21,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,m4f,verify_cycles_max,2416458,cycles,refs/pqm4/results/speed/ml-dsa.md,21,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,m4f,verify_stack,9888,bytes,refs/pqm4/results/stack/ml-dsa.md,20,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,m4f,code_size_text,19060,bytes,refs/pqm4/results/size/ml-dsa.md,19,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,m4f,code_size_total,19060,bytes,refs/pqm4/results/size/ml-dsa.md,19,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,m4fstack,verify_cycles_mean,5114438,cycles,refs/pqm4/results/speed/ml-dsa.md,22,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,m4fstack,verify_cycles_min,5075283,cycles,refs/pqm4/results/speed/ml-dsa.md,22,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,m4fstack,verify_cycles_max,5151450,cycles,refs/pqm4/results/speed/ml-dsa.md,22,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,m4fstack,verify_stack,2576,bytes,refs/pqm4/results/stack/ml-dsa.md,21,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,m4fstack,code_size_text,23004,bytes,refs/pqm4/results/size/ml-dsa.md,20,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,m4fstack,code_size_total,23004,bytes,refs/pqm4/results/size/ml-dsa.md,20,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,clean,verify_cycles_mean,5364286,cycles,refs/pqm4/results/speed/ml-dsa.md,23,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,clean,verify_cycles_min,5363848,cycles,refs/pqm4/results/speed/ml-dsa.md,23,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,clean,verify_cycles_max,5364664,cycles,refs/pqm4/results/speed/ml-dsa.md,23,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,clean,verify_stack,92840,bytes,refs/pqm4/results/stack/ml-dsa.md,22,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,clean,code_size_text,8240,bytes,refs/pqm4/results/size/ml-dsa.md,21,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,clean,code_size_total,8240,bytes,refs/pqm4/results/size/ml-dsa.md,21,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,m4f,verify_cycles_mean,4193890,cycles,refs/pqm4/results/speed/ml-dsa.md,24,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,m4f,verify_cycles_min,4192858,cycles,refs/pqm4/results/speed/ml-dsa.md,24,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,m4f,verify_cycles_max,4195005,cycles,refs/pqm4/results/speed/ml-dsa.md,24,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,m4f,verify_stack,12056,bytes,refs/pqm4/results/stack/ml-dsa.md,23,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,m4f,code_size_text,19460,bytes,refs/pqm4/results/size/ml-dsa.md,22,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,m4f,code_size_total,19460,bytes,refs/pqm4/results/size/ml-dsa.md,22,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,m4fstack,verify_cycles_mean,8744077,cycles,refs/pqm4/results/speed/ml-dsa.md,25,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,m4fstack,verify_cycles_min,8714184,cycles,refs/pqm4/results/speed/ml-dsa.md,25,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,m4fstack,verify_cycles_max,8788619,cycles,refs/pqm4/results/speed/ml-dsa.md,25,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,m4fstack,verify_stack,2680,bytes,refs/pqm4/results/stack/ml-dsa.md,24,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,m4fstack,code_size_text,23420,bytes,refs/pqm4/results/size/ml-dsa.md,23,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-87,m4fstack,code_size_total,23420,bytes,refs/pqm4/results/size/ml-dsa.md,23,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+slh-dsa-sha2-128s,ref,verify_cycles_mean,7469531,cycles,refs/pqm4/results/speed/slh-dsa.md,16,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+slh-dsa-sha2-128s,ref,verify_cycles_min,7356716,cycles,refs/pqm4/results/speed/slh-dsa.md,16,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+slh-dsa-sha2-128s,ref,verify_cycles_max,7715620,cycles,refs/pqm4/results/speed/slh-dsa.md,16,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+slh-dsa-sha2-128s,ref,verify_stack,2320,bytes,refs/pqm4/results/stack/slh-dsa.md,15,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+slh-dsa-sha2-128s,ref,code_size_text,6444,bytes,refs/pqm4/results/size/slh-dsa.md,14,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+slh-dsa-sha2-128s,ref,code_size_total,6444,bytes,refs/pqm4/results/size/slh-dsa.md,14,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+slh-dsa-shake-128s,ref,verify_cycles_mean,24384130,cycles,refs/pqm4/results/speed/slh-dsa.md,22,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+slh-dsa-shake-128s,ref,verify_cycles_min,23631422,cycles,refs/pqm4/results/speed/slh-dsa.md,22,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+slh-dsa-shake-128s,ref,verify_cycles_max,24969563,cycles,refs/pqm4/results/speed/slh-dsa.md,22,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+slh-dsa-shake-128s,ref,verify_stack,2224,bytes,refs/pqm4/results/stack/slh-dsa.md,21,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+slh-dsa-shake-128s,ref,code_size_text,5216,bytes,refs/pqm4/results/size/slh-dsa.md,20,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+slh-dsa-shake-128s,ref,code_size_total,5216,bytes,refs/pqm4/results/size/slh-dsa.md,20,nucleo-l4r5zi; Clock 20 MHz (CLOCK_BENCHMARK); arm-none-eabi-gcc 15.3.1
+ml-dsa-65,all (parameter constant),public_key_bytes,1952,bytes,refs/esp-pqc/examples/pqc_boot_verify/bootloader_components/esp_image_verify/include/pqc_sig_block.h,22,n/a (FIPS 204 constant; pqm4 defines it as a formula in crypto_sign/ml-dsa-44/m4f/params.h:75 and :81)
+ml-dsa-65,all (parameter constant),signature_bytes,3309,bytes,refs/esp-pqc/examples/pqc_boot_verify/bootloader_components/esp_image_verify/include/pqc_sig_block.h,23,n/a (FIPS 204 constant; pqm4 defines it as a formula in crypto_sign/ml-dsa-44/m4f/params.h:75 and :81)
+ml-dsa-44,all (parameter constant),public_key_bytes,1312,bytes,refs/esp-pqc/examples/pqc_boot_verify/bootloader_components/esp_image_verify/include/pqc_sig_block.h,26,n/a (FIPS 204 constant; pqm4 defines it as a formula in crypto_sign/ml-dsa-44/m4f/params.h:75 and :81)
+ml-dsa-44,all (parameter constant),signature_bytes,2420,bytes,refs/esp-pqc/examples/pqc_boot_verify/bootloader_components/esp_image_verify/include/pqc_sig_block.h,27,n/a (FIPS 204 constant; pqm4 defines it as a formula in crypto_sign/ml-dsa-44/m4f/params.h:75 and :81)
+ml-dsa-87,all (parameter constant),public_key_bytes,2592,bytes,refs/esp-pqc/examples/pqc_boot_verify/bootloader_components/esp_image_verify/include/pqc_sig_block.h,29,n/a (FIPS 204 constant; pqm4 defines it as a formula in crypto_sign/ml-dsa-44/m4f/params.h:75 and :81)
+ml-dsa-87,all (parameter constant),signature_bytes,4627,bytes,refs/esp-pqc/examples/pqc_boot_verify/bootloader_components/esp_image_verify/include/pqc_sig_block.h,30,n/a (FIPS 204 constant; pqm4 defines it as a formula in crypto_sign/ml-dsa-44/m4f/params.h:75 and :81)

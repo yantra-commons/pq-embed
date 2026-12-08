@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fit_check output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "profile", "verify_clock_hz", "budgets", "results"],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "profile": { "type": "object", "additionalProperties": false, "required": ["id", "name", "core_family"], "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "core_family": { "type": "string" } } },
+    "verify_clock_hz": { "type": "object", "additionalProperties": false, "required": ["value", "origin", "note"], "properties": { "value": { "type": "integer" }, "origin": { "$ref": "#/$defs/origin" }, "note": { "type": "string" } } },
+    "budgets": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["metric", "value", "origin", "note"], "properties": { "metric": { "$ref": "#/$defs/metric" }, "value": { "type": "number" }, "origin": { "$ref": "#/$defs/origin" }, "note": { "type": "string" } } } },
+    "results": { "type": "array", "items": { "$ref": "#/$defs/scheme_result" } }
+  },
+  "$defs": {
+    "origin": { "type": "string", "enum": ["profile", "policy_default", "caller"] },
+    "metric": { "type": "string", "enum": ["verify_code_bytes", "verify_stack_bytes", "verify_ram_bytes", "signature_bytes", "public_key_bytes", "verify_cycles", "verify_time_ms"] },
+    "status": { "type": "string", "enum": ["pass", "fail", "unknown"] },
+    "number": {
+      "type": "object", "additionalProperties": false,
+      "required": ["value", "unit", "kind", "source", "platform", "formula", "note"],
+      "properties": {
+        "value": { "type": ["number", "null"] },
+        "unit": { "type": "string" },
+        "kind": { "type": "string", "enum": ["measured", "published", "scaled_estimate", "unknown"] },
+        "source": { "type": ["string", "null"], "description": "URL or file:line of the underlying data. Null only when kind is unknown." },
+        "platform": { "type": ["string", "null"], "description": "Platform the underlying number was measured on." },
+        "formula": { "type": ["string", "null"], "description": "Required when kind is scaled_estimate." },
+        "note": { "type": ["string", "null"] }
+      }
+    },
+    "scheme_result": {
+      "type": "object", "additionalProperties": false,
+      "required": ["scheme", "implementation", "result", "reference_point", "metrics", "checks", "reasons", "alternatives"],
+      "properties": {
+        "scheme": { "type": "string" },
+        "implementation": { "type": ["string", "null"] },
+        "result": { "$ref": "#/$defs/status" },
+        "reference_point": { "type": "boolean", "description": "True for SLH-DSA-128s, included for comparison only." },
+        "metrics": {
+          "type": "object", "additionalProperties": false,
+          "required": ["verify_code_bytes", "verify_stack_bytes", "verify_ram_bytes", "signature_bytes", "public_key_bytes", "verify_cycles", "verify_time_ms"],
+          "properties": {
+            "verify_code_bytes": { "$ref": "#/$defs/number" },
+            "verify_stack_bytes": { "$ref": "#/$defs/number" },
+            "verify_ram_bytes": { "$ref": "#/$defs/number" },
+            "signature_bytes": { "$ref": "#/$defs/number" },
+            "public_key_bytes": { "$ref": "#/$defs/number" },
+            "verify_cycles": { "$ref": "#/$defs/number" },
+            "verify_time_ms": { "$ref": "#/$defs/number" }
+          }
+        },
+        "checks": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["metric", "budget", "status"], "properties": { "metric": { "$ref": "#/$defs/metric" }, "budget": { "type": "number" }, "status": { "$ref": "#/$defs/status" } } } },
+        "reasons": { "type": "array", "items": { "type": "string" } },
+        "alternatives": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["implementation", "result"], "properties": { "implementation": { "type": "string" }, "result": { "$ref": "#/$defs/status" } } } }
+      }
+    }
+  }
+}

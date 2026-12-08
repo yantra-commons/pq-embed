@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pq-embed target profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "chip", "core", "core_family", "cycle_compatible_core_families", "max_clock_hz", "sram_bytes", "flash_bytes", "boot_family", "default_verify_clock_hz", "default_verify_clock_note", "facts"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "name": { "type": "string" },
+    "chip": { "type": "string" },
+    "core": { "type": "string" },
+    "core_family": { "type": "string" },
+    "cycle_compatible_core_families": { "type": "array", "items": { "type": "string" }, "description": "Benchmark core families whose cycle counts may be clock-scaled to this profile. Each entry needs a justification in notes." },
+    "max_clock_hz": { "type": "integer", "minimum": 1 },
+    "sram_bytes": { "type": "integer", "minimum": 1 },
+    "flash_bytes": { "type": ["integer", "null"] },
+    "boot_family": { "type": "string", "enum": ["esp-idf", "generic-mcu"] },
+    "default_verify_clock_hz": { "type": "integer", "minimum": 1 },
+    "default_verify_clock_note": { "type": "string" },
+    "facts": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["field", "quote", "url"], "properties": { "field": { "type": "string" }, "quote": { "type": "string" }, "url": { "type": "string" } } } },
+    "notes": { "type": "string" }
+  }
+}

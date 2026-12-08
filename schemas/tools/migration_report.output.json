@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "migration_report output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "risk_level", "risk_reasons", "end_of_life_year", "recommended_scheme", "recommendation_confirmed", "recommended_backend", "backend_maturity", "steps", "blockers", "hardware_tests", "not_checked", "detection", "fit", "markdown"],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "risk_level": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+    "risk_reasons": { "type": "array", "items": { "type": "string" } },
+    "end_of_life_year": { "type": "integer" },
+    "recommended_scheme": { "type": ["string", "null"] },
+    "recommendation_confirmed": { "type": "boolean", "description": "False when the recommended scheme's fit_check result is unknown; hardware measurement is then required." },
+    "recommended_backend": { "type": ["string", "null"], "enum": ["esp-pqc", "wolfboot", "mcuboot", null] },
+    "backend_maturity": { "type": "string" },
+    "steps": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["order", "title", "detail"], "properties": { "order": { "type": "integer", "minimum": 1 }, "title": { "type": "string" }, "detail": { "type": "string" } } } },
+    "blockers": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "severity", "title", "detail"], "properties": { "id": { "type": "string" }, "severity": { "type": "string", "enum": ["blocking", "major", "minor"] }, "title": { "type": "string" }, "detail": { "type": "string" } } } },
+    "hardware_tests": { "type": "array", "items": { "type": "string" } },
+    "not_checked": { "type": "array", "items": { "type": "string" } },
+    "detection": { "type": "object", "description": "Full detect_boot_scheme output." },
+    "fit": { "type": "object", "description": "Full fit_check output." },
+    "markdown": { "type": "string", "description": "Human-readable report." }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "list_profiles output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "profiles"],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "profiles": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "name", "core", "core_family", "max_clock_hz", "sram_bytes", "flash_bytes", "boot_family"], "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "core": { "type": "string" }, "core_family": { "type": "string" }, "max_clock_hz": { "type": "integer" }, "sram_bytes": { "type": "integer" }, "flash_bytes": { "type": ["integer", "null"] }, "boot_family": { "type": "string", "enum": ["esp-idf", "generic-mcu"] } } } }
+  }
+}

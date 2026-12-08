@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "fit_check input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target_profile"],
+  "properties": {
+    "target_profile": { "type": "string", "description": "Profile id from list_profiles, e.g. esp32-c6." },
+    "candidate_schemes": { "type": "array", "items": { "$ref": "#/$defs/candidate" }, "description": "Defaults to all six candidates." },
+    "verify_clock_hz": { "type": "integer", "minimum": 1, "description": "CPU clock during verification. Defaults to the profile's default_verify_clock_hz." },
+    "budgets": { "type": "object", "additionalProperties": false, "properties": { "ram_bytes": { "type": "integer", "minimum": 1, "description": "Gates verify_ram_bytes (stack + key + signature buffers). Defaults to physical SRAM, an upper bound only." }, "verify_time_ms": { "type": "number", "exclusiveMinimum": 0 }, "code_bytes": { "type": "integer", "minimum": 1 } } }
+  },
+  "$defs": {
+    "candidate": { "type": "string", "enum": ["lms-sha256-h10-w8", "ml-dsa-44", "ml-dsa-65", "ml-dsa-87", "hybrid-ecdsa-p256-ml-dsa-65", "slh-dsa-sha2-128s"] }
+  }
+}

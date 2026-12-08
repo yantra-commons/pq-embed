@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "list_benchmarks output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "entries"],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "entries": { "type": "array", "items": { "type": "object", "description": "A benchmark entry as defined in schemas/data/benchmark_file.json $defs/entry." } }
+  }
+}
