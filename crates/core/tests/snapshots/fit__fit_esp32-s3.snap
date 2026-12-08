@@ -1,0 +1,588 @@
+---
+source: crates/core/tests/fit.rs
+expression: v
+---
+{
+  "budgets": [
+    {
+      "metric": "verify_ram_bytes",
+      "note": "Physical SRAM of the chip: an upper bound only. The bootloader's real RAM budget is smaller; pass budgets.ram_bytes for a meaningful check.",
+      "origin": "profile",
+      "value": 524288.0
+    },
+    {
+      "metric": "verify_time_ms",
+      "note": "pq-embed default policy (ADR-005), not a property of the chip.",
+      "origin": "policy_default",
+      "value": 1000.0
+    }
+  ],
+  "profile": {
+    "core_family": "xtensa-lx7",
+    "id": "esp32-s3",
+    "name": "Espressif ESP32-S3"
+  },
+  "results": [
+    {
+      "alternatives": [],
+      "checks": [
+        {
+          "budget": 524288.0,
+          "metric": "verify_ram_bytes",
+          "status": "unknown"
+        },
+        {
+          "budget": 1000.0,
+          "metric": "verify_time_ms",
+          "status": "unknown"
+        }
+      ],
+      "implementation": null,
+      "metrics": {
+        "public_key_bytes": {
+          "formula": null,
+          "kind": "published",
+          "note": "KEYSTORE_PUBKEY_SIZE_LMS (HSS public key).",
+          "platform": "any (standard constant)",
+          "source": "https://github.com/wolfSSL/wolfBoot/blob/957ebf44182c5ab9e11df15e6dd4754f5237a880/include/wolfboot/wolfboot.h#L399",
+          "unit": "bytes",
+          "value": 60.0
+        },
+        "signature_bytes": {
+          "formula": null,
+          "kind": "published",
+          "note": "IMAGE_SIGNATURE_SIZE for LMS_LEVELS=1, LMS_HEIGHT=10, LMS_WINTERNITZ=8 (lines 30-33).",
+          "platform": "any (standard constant)",
+          "source": "https://github.com/wolfSSL/wolfBoot/blob/957ebf44182c5ab9e11df15e6dd4754f5237a880/config/examples/sim-lms.config#L33",
+          "unit": "bytes",
+          "value": 1456.0
+        },
+        "verify_code_bytes": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No verify benchmark exists for lms-sha256-h10-w8 in the dataset.",
+          "platform": null,
+          "source": null,
+          "unit": "bytes",
+          "value": null
+        },
+        "verify_cycles": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No verify benchmark exists for lms-sha256-h10-w8 in the dataset.",
+          "platform": null,
+          "source": null,
+          "unit": "cycles",
+          "value": null
+        },
+        "verify_ram_bytes": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "verify stack unknown",
+          "platform": null,
+          "source": null,
+          "unit": "bytes",
+          "value": null
+        },
+        "verify_stack_bytes": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No verify benchmark exists for lms-sha256-h10-w8 in the dataset.",
+          "platform": null,
+          "source": null,
+          "unit": "bytes",
+          "value": null
+        },
+        "verify_time_ms": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No verify benchmark exists for lms-sha256-h10-w8 in the dataset.",
+          "platform": null,
+          "source": null,
+          "unit": "ms",
+          "value": null
+        }
+      },
+      "reasons": [
+        "No verify benchmark exists for lms-sha256-h10-w8 in the dataset.",
+        "Measure on hardware with the pq-embed hardware harness and ingest the result."
+      ],
+      "reference_point": false,
+      "result": "unknown",
+      "scheme": "lms-sha256-h10-w8"
+    },
+    {
+      "alternatives": [
+        {
+          "implementation": "pqm4/m4f",
+          "result": "unknown"
+        },
+        {
+          "implementation": "pqm4/m4fstack",
+          "result": "unknown"
+        }
+      ],
+      "checks": [
+        {
+          "budget": 524288.0,
+          "metric": "verify_ram_bytes",
+          "status": "pass"
+        },
+        {
+          "budget": 1000.0,
+          "metric": "verify_time_ms",
+          "status": "unknown"
+        }
+      ],
+      "implementation": "pqm4/clean",
+      "metrics": {
+        "public_key_bytes": {
+          "formula": null,
+          "kind": "published",
+          "note": "FIPS 204 Table 2.",
+          "platform": "any (standard constant)",
+          "source": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+          "unit": "bytes",
+          "value": 1312.0
+        },
+        "signature_bytes": {
+          "formula": null,
+          "kind": "published",
+          "note": "FIPS 204 Table 2.",
+          "platform": "any (standard constant)",
+          "source": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+          "unit": "bytes",
+          "value": 2420.0
+        },
+        "verify_code_bytes": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No pqm4/clean code size for a core family compatible with xtensa-lx7; code size is never carried across ISAs (ADR-003).",
+          "platform": null,
+          "source": null,
+          "unit": "bytes",
+          "value": null
+        },
+        "verify_cycles": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No pqm4/clean cycle count for a core family compatible with ESP32-S3 (xtensa-lx7); cycle counts are never scaled across core families (ADR-003).",
+          "platform": null,
+          "source": null,
+          "unit": "cycles",
+          "value": null
+        },
+        "verify_ram_bytes": {
+          "formula": "ram = stack 36304 + public key 1312 + signature 2420 = 40036 bytes",
+          "kind": "scaled_estimate",
+          "note": "Assumes key and signature are copied into RAM; pqm4 stack excludes these buffers.",
+          "platform": "STM32L4R5ZI (nucleo-l4r5zi), cortex-m4, 20 MHz",
+          "source": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L16",
+          "unit": "bytes",
+          "value": 40036.0
+        },
+        "verify_stack_bytes": {
+          "formula": "stack = 36304 bytes * 1.0 (from STM32L4R5ZI (nucleo-l4r5zi), cortex-m4, 20 MHz; portable C carried across ISA, buffers dominate stack)",
+          "kind": "scaled_estimate",
+          "note": "Excludes key and signature buffers (pqm4 README).",
+          "platform": "STM32L4R5ZI (nucleo-l4r5zi), cortex-m4, 20 MHz",
+          "source": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L16",
+          "unit": "bytes",
+          "value": 36304.0
+        },
+        "verify_time_ms": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No pqm4/clean cycle count for a core family compatible with ESP32-S3 (xtensa-lx7); cycle counts are never scaled across core families (ADR-003).",
+          "platform": null,
+          "source": null,
+          "unit": "ms",
+          "value": null
+        }
+      },
+      "reasons": [
+        "VerifyTimeMs is unknown, so the result cannot be pass."
+      ],
+      "reference_point": false,
+      "result": "unknown",
+      "scheme": "ml-dsa-44"
+    },
+    {
+      "alternatives": [
+        {
+          "implementation": "esp-pqc/liboqs",
+          "result": "unknown"
+        },
+        {
+          "implementation": "pqm4/m4f",
+          "result": "unknown"
+        },
+        {
+          "implementation": "pqm4/m4fstack",
+          "result": "unknown"
+        }
+      ],
+      "checks": [
+        {
+          "budget": 524288.0,
+          "metric": "verify_ram_bytes",
+          "status": "pass"
+        },
+        {
+          "budget": 1000.0,
+          "metric": "verify_time_ms",
+          "status": "unknown"
+        }
+      ],
+      "implementation": "pqm4/clean",
+      "metrics": {
+        "public_key_bytes": {
+          "formula": null,
+          "kind": "published",
+          "note": "FIPS 204 Table 2.",
+          "platform": "any (standard constant)",
+          "source": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+          "unit": "bytes",
+          "value": 1952.0
+        },
+        "signature_bytes": {
+          "formula": null,
+          "kind": "published",
+          "note": "FIPS 204 Table 2.",
+          "platform": "any (standard constant)",
+          "source": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+          "unit": "bytes",
+          "value": 3309.0
+        },
+        "verify_code_bytes": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No pqm4/clean code size for a core family compatible with xtensa-lx7; code size is never carried across ISAs (ADR-003).",
+          "platform": null,
+          "source": null,
+          "unit": "bytes",
+          "value": null
+        },
+        "verify_cycles": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No pqm4/clean cycle count for a core family compatible with ESP32-S3 (xtensa-lx7); cycle counts are never scaled across core families (ADR-003).",
+          "platform": null,
+          "source": null,
+          "unit": "cycles",
+          "value": null
+        },
+        "verify_ram_bytes": {
+          "formula": "ram = stack 57736 + public key 1952 + signature 3309 = 62997 bytes",
+          "kind": "scaled_estimate",
+          "note": "Assumes key and signature are copied into RAM; pqm4 stack excludes these buffers.",
+          "platform": "STM32L4R5ZI (nucleo-l4r5zi), cortex-m4, 20 MHz",
+          "source": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L19",
+          "unit": "bytes",
+          "value": 62997.0
+        },
+        "verify_stack_bytes": {
+          "formula": "stack = 57736 bytes * 1.0 (from STM32L4R5ZI (nucleo-l4r5zi), cortex-m4, 20 MHz; portable C carried across ISA, buffers dominate stack)",
+          "kind": "scaled_estimate",
+          "note": "Excludes key and signature buffers (pqm4 README).",
+          "platform": "STM32L4R5ZI (nucleo-l4r5zi), cortex-m4, 20 MHz",
+          "source": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L19",
+          "unit": "bytes",
+          "value": 57736.0
+        },
+        "verify_time_ms": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No pqm4/clean cycle count for a core family compatible with ESP32-S3 (xtensa-lx7); cycle counts are never scaled across core families (ADR-003).",
+          "platform": null,
+          "source": null,
+          "unit": "ms",
+          "value": null
+        }
+      },
+      "reasons": [
+        "VerifyTimeMs is unknown, so the result cannot be pass."
+      ],
+      "reference_point": false,
+      "result": "unknown",
+      "scheme": "ml-dsa-65"
+    },
+    {
+      "alternatives": [
+        {
+          "implementation": "pqm4/m4f",
+          "result": "unknown"
+        },
+        {
+          "implementation": "pqm4/m4fstack",
+          "result": "unknown"
+        }
+      ],
+      "checks": [
+        {
+          "budget": 524288.0,
+          "metric": "verify_ram_bytes",
+          "status": "pass"
+        },
+        {
+          "budget": 1000.0,
+          "metric": "verify_time_ms",
+          "status": "unknown"
+        }
+      ],
+      "implementation": "pqm4/clean",
+      "metrics": {
+        "public_key_bytes": {
+          "formula": null,
+          "kind": "published",
+          "note": "FIPS 204 Table 2.",
+          "platform": "any (standard constant)",
+          "source": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+          "unit": "bytes",
+          "value": 2592.0
+        },
+        "signature_bytes": {
+          "formula": null,
+          "kind": "published",
+          "note": "FIPS 204 Table 2.",
+          "platform": "any (standard constant)",
+          "source": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+          "unit": "bytes",
+          "value": 4627.0
+        },
+        "verify_code_bytes": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No pqm4/clean code size for a core family compatible with xtensa-lx7; code size is never carried across ISAs (ADR-003).",
+          "platform": null,
+          "source": null,
+          "unit": "bytes",
+          "value": null
+        },
+        "verify_cycles": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No pqm4/clean cycle count for a core family compatible with ESP32-S3 (xtensa-lx7); cycle counts are never scaled across core families (ADR-003).",
+          "platform": null,
+          "source": null,
+          "unit": "cycles",
+          "value": null
+        },
+        "verify_ram_bytes": {
+          "formula": "ram = stack 92840 + public key 2592 + signature 4627 = 100059 bytes",
+          "kind": "scaled_estimate",
+          "note": "Assumes key and signature are copied into RAM; pqm4 stack excludes these buffers.",
+          "platform": "STM32L4R5ZI (nucleo-l4r5zi), cortex-m4, 20 MHz",
+          "source": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L22",
+          "unit": "bytes",
+          "value": 100059.0
+        },
+        "verify_stack_bytes": {
+          "formula": "stack = 92840 bytes * 1.0 (from STM32L4R5ZI (nucleo-l4r5zi), cortex-m4, 20 MHz; portable C carried across ISA, buffers dominate stack)",
+          "kind": "scaled_estimate",
+          "note": "Excludes key and signature buffers (pqm4 README).",
+          "platform": "STM32L4R5ZI (nucleo-l4r5zi), cortex-m4, 20 MHz",
+          "source": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L22",
+          "unit": "bytes",
+          "value": 92840.0
+        },
+        "verify_time_ms": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No pqm4/clean cycle count for a core family compatible with ESP32-S3 (xtensa-lx7); cycle counts are never scaled across core families (ADR-003).",
+          "platform": null,
+          "source": null,
+          "unit": "ms",
+          "value": null
+        }
+      },
+      "reasons": [
+        "VerifyTimeMs is unknown, so the result cannot be pass."
+      ],
+      "reference_point": false,
+      "result": "unknown",
+      "scheme": "ml-dsa-87"
+    },
+    {
+      "alternatives": [],
+      "checks": [
+        {
+          "budget": 524288.0,
+          "metric": "verify_ram_bytes",
+          "status": "unknown"
+        },
+        {
+          "budget": 1000.0,
+          "metric": "verify_time_ms",
+          "status": "unknown"
+        }
+      ],
+      "implementation": "ecdsa-p256: no data + ml-dsa-65: pqm4/clean",
+      "metrics": {
+        "public_key_bytes": {
+          "formula": "ecdsa-p256 pk 64 + ml-dsa-65 pk 1952 = 2016",
+          "kind": "published",
+          "note": null,
+          "platform": "any (standard constants)",
+          "source": "https://github.com/wolfSSL/wolfBoot/blob/957ebf44182c5ab9e11df15e6dd4754f5237a880/include/wolfboot/wolfboot.h#L390 ; https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+          "unit": "bytes",
+          "value": 2016.0
+        },
+        "signature_bytes": {
+          "formula": "ecdsa-p256 sig 64 + ml-dsa-65 sig 3309 = 3373",
+          "kind": "published",
+          "note": null,
+          "platform": "any (standard constants)",
+          "source": "https://github.com/wolfSSL/wolfBoot/blob/957ebf44182c5ab9e11df15e6dd4754f5237a880/include/loader.h#L38 ; https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf",
+          "unit": "bytes",
+          "value": 3373.0
+        },
+        "verify_code_bytes": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No ECDSA-P256 verify cycles, stack or code size for this core family in the dataset (ADR-008).",
+          "platform": null,
+          "source": null,
+          "unit": "bytes",
+          "value": null
+        },
+        "verify_cycles": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No ECDSA-P256 verify cycles, stack or code size for this core family in the dataset (ADR-008).",
+          "platform": null,
+          "source": null,
+          "unit": "cycles",
+          "value": null
+        },
+        "verify_ram_bytes": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No ECDSA-P256 verify cycles, stack or code size for this core family in the dataset (ADR-008).",
+          "platform": null,
+          "source": null,
+          "unit": "bytes",
+          "value": null
+        },
+        "verify_stack_bytes": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No ECDSA-P256 verify cycles, stack or code size for this core family in the dataset (ADR-008).",
+          "platform": null,
+          "source": null,
+          "unit": "bytes",
+          "value": null
+        },
+        "verify_time_ms": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No ECDSA-P256 verify cycles, stack or code size for this core family in the dataset (ADR-008).",
+          "platform": null,
+          "source": null,
+          "unit": "ms",
+          "value": null
+        }
+      },
+      "reasons": [
+        "No ECDSA-P256 verify cycles, stack or code size for this core family in the dataset (ADR-008).",
+        "ML-DSA-65 stack plus both keys and signatures: 63125 bytes (lower bound for the hybrid)."
+      ],
+      "reference_point": false,
+      "result": "unknown",
+      "scheme": "hybrid-ecdsa-p256-ml-dsa-65"
+    },
+    {
+      "alternatives": [],
+      "checks": [
+        {
+          "budget": 524288.0,
+          "metric": "verify_ram_bytes",
+          "status": "pass"
+        },
+        {
+          "budget": 1000.0,
+          "metric": "verify_time_ms",
+          "status": "unknown"
+        }
+      ],
+      "implementation": "pqm4/ref",
+      "metrics": {
+        "public_key_bytes": {
+          "formula": null,
+          "kind": "published",
+          "note": "FIPS 205 Table 2 (128s row).",
+          "platform": "any (standard constant)",
+          "source": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "unit": "bytes",
+          "value": 32.0
+        },
+        "signature_bytes": {
+          "formula": null,
+          "kind": "published",
+          "note": "FIPS 205 Table 2 (128s row).",
+          "platform": "any (standard constant)",
+          "source": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf",
+          "unit": "bytes",
+          "value": 7856.0
+        },
+        "verify_code_bytes": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No pqm4/ref code size for a core family compatible with xtensa-lx7; code size is never carried across ISAs (ADR-003).",
+          "platform": null,
+          "source": null,
+          "unit": "bytes",
+          "value": null
+        },
+        "verify_cycles": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No pqm4/ref cycle count for a core family compatible with ESP32-S3 (xtensa-lx7); cycle counts are never scaled across core families (ADR-003).",
+          "platform": null,
+          "source": null,
+          "unit": "cycles",
+          "value": null
+        },
+        "verify_ram_bytes": {
+          "formula": "ram = stack 2320 + public key 32 + signature 7856 = 10208 bytes",
+          "kind": "scaled_estimate",
+          "note": "Assumes key and signature are copied into RAM; pqm4 stack excludes these buffers.",
+          "platform": "STM32L4R5ZI (nucleo-l4r5zi), cortex-m4, 20 MHz",
+          "source": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/slh-dsa.md?plain=1#L15",
+          "unit": "bytes",
+          "value": 10208.0
+        },
+        "verify_stack_bytes": {
+          "formula": "stack = 2320 bytes * 1.0 (from STM32L4R5ZI (nucleo-l4r5zi), cortex-m4, 20 MHz; portable C carried across ISA, buffers dominate stack)",
+          "kind": "scaled_estimate",
+          "note": "Excludes key and signature buffers (pqm4 README).",
+          "platform": "STM32L4R5ZI (nucleo-l4r5zi), cortex-m4, 20 MHz",
+          "source": "https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/slh-dsa.md?plain=1#L15",
+          "unit": "bytes",
+          "value": 2320.0
+        },
+        "verify_time_ms": {
+          "formula": null,
+          "kind": "unknown",
+          "note": "No pqm4/ref cycle count for a core family compatible with ESP32-S3 (xtensa-lx7); cycle counts are never scaled across core families (ADR-003).",
+          "platform": null,
+          "source": null,
+          "unit": "ms",
+          "value": null
+        }
+      },
+      "reasons": [
+        "VerifyTimeMs is unknown, so the result cannot be pass."
+      ],
+      "reference_point": true,
+      "result": "unknown",
+      "scheme": "slh-dsa-sha2-128s"
+    }
+  ],
+  "schema_version": "1",
+  "verify_clock_hz": {
+    "note": "80 MHz is the CPU clock printed by the esp-pqc pqc_boot_verify example bootloader log (https://github.com/espressif/esp-pqc/blob/37953195672cbc7502b06fc845fc9219627f31fd/examples/pqc_boot_verify/README.md#L137). The real bootloader clock depends on chip and configuration; pass verify_clock_hz to override.",
+    "origin": "profile",
+    "value": 80000000
+  }
+}
