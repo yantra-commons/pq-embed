@@ -1,0 +1,100 @@
+---
+source: crates/core/tests/report.rs
+expression: md
+---
+# PQ secure boot migration report
+
+## Summary
+
+- Target: ST STM32L4R5ZI (NUCLEO-L4R5ZI, pqm4 board)
+- Risk level: **high**
+  - End of life 2036 = deployment year 2026 + lifetime 10 years; classical signatures deprecated after 2030 and disallowed after 2035 (NIST IR 8547 ipd defaults, configurable).
+  - Devices stay in the field past 2035; a bootloader update path is needed before then.
+- Current scheme: ecdsa-p256 (256-bit)
+- Recommended scheme: lms-sha256-h10-w8 (not confirmed: resource fit unknown, measure on hardware)
+- Recommended backend: mcuboot
+- Backend maturity: No PQ signature support is merged in mcuboot (docs/research/mcuboot.md section 3); an LMS pull request is pending upstream (https://github.com/mcu-tools/mcuboot/pulls).
+
+## Chain of trust
+
+| Stage | Verified by | Scheme | Key location | Field changeable | Note |
+|---|---|---|---|---|---|
+| Bootloader | Unknown | unknown | SoC-specific (outside mcuboot) | Unknown | mcuboot does not define how the SoC verifies mcuboot itself; check the chip's ROM secure boot. |
+| App | Bootloader | ecdsa-p256 | bootutil_keys[] in the bootloader | Limited | mcuboot supports one signature type per build and has no merged PQ signature support in refs (docs/research/mcuboot.md section 3). |
+
+Key digest location: Public keys are compiled into the mcuboot bootloader as bootutil_keys[] (https://github.com/mcu-tools/mcuboot/blob/68bde4361558a8fb24b99b976efc80ae62499768/boot/zephyr/keys.c#L72); the image carries a KEYHASH TLV naming which key signed it.
+
+Evidence:
+
+- `<repo>/tests/fixtures/mcuboot/zephyr_project/prj.conf` line 3: CONFIG_BOOT_SIGNATURE_TYPE_ECDSA_P256=y
+- `<repo>/tests/fixtures/mcuboot/signed_ecdsa-p256.bin` byte 0: mcuboot header: hdr_size 32, img_size 2048, version 1.2.3+0
+- `<repo>/tests/fixtures/mcuboot/signed_ecdsa-p256.bin` byte 2156: signature TLV type 0x22 (70 bytes) => ecdsa-p256 (https://github.com/mcu-tools/mcuboot/blob/68bde4361558a8fb24b99b976efc80ae62499768/boot/bootutil/include/bootutil/image.h)
+- `<repo>/tests/fixtures/mcuboot/signed_ecdsa-p256.bin` byte 2120: KEYHASH TLV (32 bytes)
+
+## Fit on ST STM32L4R5ZI (NUCLEO-L4R5ZI, pqm4 board) at 120 MHz
+
+| Scheme | Result | Implementation | Verify time | Verify RAM | Signature | Public key |
+|---|---|---|---|---|---|---|
+| lms-sha256-h10-w8 | unknown | none | unknown | unknown | 1456 bytes (published) | 60 bytes (published) |
+| ml-dsa-44 | pass | pqm4/m4f | 11.84 ms (scaled estimate) | 12644 bytes (published) | 2420 bytes (published) | 1312 bytes (published) |
+| ml-dsa-65 | pass | pqm4/m4f | 20.13 ms (scaled estimate) | 15149 bytes (published) | 3309 bytes (published) | 1952 bytes (published) |
+| ml-dsa-87 | pass | pqm4/m4f | 34.95 ms (scaled estimate) | 19275 bytes (published) | 4627 bytes (published) | 2592 bytes (published) |
+| hybrid-ecdsa-p256-ml-dsa-65 | unknown | ecdsa-p256: no data + ml-dsa-65: pqm4/m4f | unknown | unknown | 3373 bytes (published) | 2016 bytes (published) |
+| slh-dsa-sha2-128s (reference) | pass | pqm4/ref | 62.25 ms (scaled estimate) | 10208 bytes (published) | 7856 bytes (published) | 32 bytes (published) |
+
+Budgets:
+
+- VerifyRamBytes: 655360 (Profile). Physical SRAM of the chip: an upper bound only. The bootloader's real RAM budget is smaller; pass budgets.ram_bytes for a meaningful check.
+- VerifyTimeMs: 1000 (PolicyDefault). pq-embed default policy (ADR-005), not a property of the chip.
+
+`pass` means only that the cited numbers fit the stated budgets. `unknown` means the dataset has no applicable number.
+
+## Blockers
+
+- **[Blocking] mcuboot has no merged PQ signature support** (MCUBOOT-NO-PQ): Use wolfBoot, or track the pending mcuboot LMS pull request (simulator only, Mbed TLS 4.1). Keys are compiled into the bootloader, so either path needs a bootloader update.
+- **[Major] Resource fit is not confirmed** (FIT-UNCONFIRMED): lms-sha256-h10-w8 has unknown verify time, RAM or code size on ST STM32L4R5ZI (NUCLEO-L4R5ZI, pqm4 board) in the dataset. Measure it with the pq-embed hardware harness (docs/hardware-measurements.md) and ingest the result.
+- **[Major] LMS keys are stateful** (LMS-STATEFUL): Each LMS signature consumes key state; signing needs atomic, durable state storage (e.g. an HSM). H10 allows 1024 signatures per key.
+
+## Steps
+
+1. **Decide the path**: Either evaluate the pending mcuboot LMS work (simulator only) or move to wolfBoot, which ships ML-DSA, LMS and hybrid verification today.
+2. **Plan a bootloader update**: mcuboot keys are compiled into bootutil_keys[]; any PQ key means a new bootloader build and a way to deliver it.
+3. **Measure on your target**: Measure verify cost on hardware and ingest it with `pq-embed ingest`.
+
+## Hardware tests
+
+- Measure verify time at the bootloader's real clock and compare with the time budget.
+- Measure stack high-water mark of the verifier and the bootloader's real RAM budget (fit_check used physical SRAM as an upper bound).
+- Measure added code size in the bootloader partition.
+- Boot-time regression: cold boot time before and after.
+- OTA end to end with the larger signed image, including rollback.
+- Power loss during update leaves a bootable device.
+- Confirm the bootloader rejects an image with a corrupted PQ signature block and one with the PQ block removed.
+
+## What this does not check
+
+- Whether any signature is valid. pq-embed parses structure only and performs no cryptography.
+- Side-channel and fault-injection resistance of the verifier implementation.
+- Correctness of the PQ library (esp-pqc/liboqs, wolfCrypt) or of its integration.
+- Key generation, storage, signing infrastructure and LMS/XMSS state management processes.
+- Anti-rollback, flash encryption, debug port locking and other device hardening.
+- TLS, KEM and any non-boot use of cryptography.
+- Real RAM, flash and time budgets on your board. Resource checks use cited numbers, not your build.
+
+## Sources
+
+- https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/speed/ml-dsa.md?plain=1#L18
+- https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/speed/ml-dsa.md?plain=1#L21
+- https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/speed/ml-dsa.md?plain=1#L24
+- https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/speed/slh-dsa.md?plain=1#L16
+- https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L17
+- https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L20
+- https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/ml-dsa.md?plain=1#L23
+- https://github.com/mupq/pqm4/blob/1e8dc49a41a51682a944db28d47ff71e6cc48696/results/stack/slh-dsa.md?plain=1#L15
+- https://github.com/wolfSSL/wolfBoot/blob/957ebf44182c5ab9e11df15e6dd4754f5237a880/config/examples/sim-lms.config#L33
+- https://github.com/wolfSSL/wolfBoot/blob/957ebf44182c5ab9e11df15e6dd4754f5237a880/include/loader.h#L38
+- https://github.com/wolfSSL/wolfBoot/blob/957ebf44182c5ab9e11df15e6dd4754f5237a880/include/wolfboot/wolfboot.h#L390
+- https://github.com/wolfSSL/wolfBoot/blob/957ebf44182c5ab9e11df15e6dd4754f5237a880/include/wolfboot/wolfboot.h#L399
+- https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf
+- https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf
+- NIST IR 8547 ipd: https://nvlpubs.nist.gov/nistpubs/ir/2024/NIST.IR.8547.ipd.pdf (superseded by the final version, https://csrc.nist.gov/pubs/ir/8547/final)
