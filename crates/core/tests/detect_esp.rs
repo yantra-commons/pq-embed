@@ -16,6 +16,7 @@ use pq_embed_core::detect::{
 };
 use proptest::prelude::*;
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicU32, Ordering};
 
 fn fixture(name: &str) -> PathBuf {
     common::repo_root().join("tests/fixtures/esp").join(name)
@@ -30,9 +31,11 @@ fn detect_image(name: &str) -> pq_embed_core::detect::DetectOutput {
 }
 
 fn project_with(sdkconfig: &str) -> PathBuf {
+    static NEXT: AtomicU32 = AtomicU32::new(0);
     let dir = std::env::temp_dir().join(format!(
-        "pq-embed-esp-{}-{}",
+        "pq-embed-esp-{}-{}-{}",
         std::process::id(),
+        NEXT.fetch_add(1, Ordering::Relaxed),
         sdkconfig.replace('.', "_")
     ));
     std::fs::create_dir_all(&dir).unwrap();
